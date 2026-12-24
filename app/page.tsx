@@ -126,7 +126,7 @@ export default function Home() {
             <p className="lede">Unsere Spieler stehen jedes Wochenende auf dem Rasen und geben dort alles. Ein paar Eindrücke aus ihrem Alltag.</p>
           </div>
 
-          <ul className="kader__grid" aria-label="Bilder unserer Spieler">
+          <ul className="kader__grid" aria-label="Bilder unserer Spieler" data-reveal-group="">
             <li><figure className="kader__card reveal"><div className="kader__frame"><img src="/images/foto2.webp" alt="Spieler im blauen Trikot im Zweikampf" width="888" height="920" loading="lazy" /></div><figcaption><b>Zweikampf</b></figcaption></figure></li>
             <li><figure className="kader__card reveal"><div className="kader__frame"><img src="/images/terry.webp" alt="Spieler im grünen Trikot vor vollen Rängen" width="690" height="933" loading="lazy" /></div><figcaption><b>Matchday</b></figcaption></figure></li>
             <li><figure className="kader__card reveal"><div className="kader__frame"><img src="/images/sanden.webp" alt="Spieler im schwarz-gelben Trikot am Ball" width="573" height="627" loading="lazy" /></div><figcaption><b>Am Ball</b></figcaption></figure></li>

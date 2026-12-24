@@ -21,13 +21,16 @@ export function initSite(doc) {
   const toggle = doc.querySelector("[data-menu-toggle]");
   const menu = doc.querySelector("[data-menu]");
   if (header && toggle && menu) {
-    const setOpen = (open) => {
+    // `animate` is only true for user actions. Without it the menu snaps, so
+    // it cannot flash while the viewport crosses the mobile breakpoint.
+    const setOpen = (open, animate = true) => {
+      header.classList.toggle("menu-anim", animate);
       toggle.setAttribute("aria-expanded", String(open));
       toggle.setAttribute("aria-label", open ? "Menü schließen" : "Menü öffnen");
       header.classList.toggle("menu-open", open);
       doc.body.classList.toggle("no-scroll", open);
     };
-    setOpen(false);
+    setOpen(false, false);
     on(toggle, "click", () => setOpen(toggle.getAttribute("aria-expanded") !== "true"));
     on(menu, "click", (e) => {
       if (e.target instanceof Element && e.target.closest("a")) setOpen(false);
@@ -36,18 +39,24 @@ export function initSite(doc) {
       if (e.key === "Escape") setOpen(false);
     });
     on(window, "resize", () => {
-      if (window.innerWidth > 820) setOpen(false);
+      if (window.innerWidth > 820) setOpen(false, false);
     });
   }
 
   // ---- Reveal on scroll (only for elements that start below the fold) ----
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if ("IntersectionObserver" in window && !reduceMotion) {
+    // Elements inside a [data-reveal-group] (e.g. the horizontally scrolling
+    // Kader cards) are revealed together as soon as the group is in view.
+    // Observed one by one, cards clipped by the scroller would stay invisible
+    // until they are swiped in.
+    const pending = new Map();
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
-            entry.target.classList.remove("is-pending");
+            (pending.get(entry.target) || []).forEach((el) => el.classList.remove("is-pending"));
+            pending.delete(entry.target);
             io.unobserve(entry.target);
           }
         });
@@ -56,11 +65,19 @@ export function initSite(doc) {
     );
     doc.querySelectorAll(".reveal").forEach((el) => {
       if (el.getBoundingClientRect().top > window.innerHeight) {
+        const target = el.closest("[data-reveal-group]") || el;
         el.classList.add("is-pending");
-        io.observe(el);
+        if (!pending.has(target)) {
+          pending.set(target, []);
+          io.observe(target);
+        }
+        pending.get(target).push(el);
       }
     });
-    cleanups.push(() => io.disconnect());
+    cleanups.push(() => {
+      io.disconnect();
+      pending.forEach((els) => els.forEach((el) => el.classList.remove("is-pending")));
+    });
   }
 
   // ---- Footer year ----

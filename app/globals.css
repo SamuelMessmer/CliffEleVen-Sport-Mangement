@@ -150,9 +150,12 @@ a { color: inherit; }
   transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
   box-shadow: 0 10px 30px -10px rgba(53, 80, 255, 0.7);
 }
-.btn:hover { transform: translateY(-2px); box-shadow: 0 16px 36px -10px rgba(53, 80, 255, 0.85); }
 .btn svg { width: 1.1em; height: 1.1em; transition: transform 0.2s ease; }
-.btn:hover svg { transform: translateX(3px); }
+@media (hover: hover) {
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 16px 36px -10px rgba(53, 80, 255, 0.85); }
+  .btn:hover svg { transform: translateX(3px); }
+}
+.btn:active { transform: translateY(0) scale(0.98); }
 .btn[disabled] { opacity: 0.6; cursor: progress; transform: none; }
 
 .btn--ghost {
@@ -160,7 +163,10 @@ a { color: inherit; }
   color: var(--chalk);
   box-shadow: inset 0 0 0 1.5px var(--line);
 }
-.btn--ghost:hover { box-shadow: inset 0 0 0 1.5px var(--chalk); }
+@media (hover: hover) {
+  .btn--ghost:hover { box-shadow: inset 0 0 0 1.5px var(--chalk); }
+}
+.btn--ghost:active { box-shadow: inset 0 0 0 1.5px var(--chalk); }
 
 /* ==========================================================================
    Header
@@ -169,16 +175,28 @@ a { color: inherit; }
   position: sticky;
   top: env(safe-area-inset-top, 0px);
   z-index: 50;
-  transition: background 0.3s ease, border-color 0.3s ease;
+  transition: border-color 0.3s ease;
   border-bottom: 1px solid transparent;
 }
-.site-header.is-scrolled,
-.site-header.menu-open {
+/* The blurred backdrop sits on a pseudo-element: backdrop-filter on the header
+   itself would turn it into the containing block of the fixed mobile menu and
+   collapse the menu to the height of the bar. */
+.site-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
   background: rgba(11, 12, 17, 0.86);
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
-  border-bottom-color: var(--line);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
 }
+.site-header.is-scrolled::before,
+.site-header.menu-open::before { opacity: 1; }
+.site-header.is-scrolled,
+.site-header.menu-open { border-bottom-color: var(--line); }
 .site-header__bar {
   display: flex;
   align-items: center;
@@ -223,8 +241,10 @@ a { color: inherit; }
   transform-origin: left;
   transition: transform 0.25s ease;
 }
-.nav__links a:hover { color: var(--chalk); }
-.nav__links a:hover::after { transform: scaleX(1); }
+@media (hover: hover) {
+  .nav__links a:hover { color: var(--chalk); }
+  .nav__links a:hover::after { transform: scaleX(1); }
+}
 .nav .btn { padding: 0.7rem 1.1rem; font-size: 0.8rem; box-shadow: none; }
 
 .menu-toggle {
@@ -259,15 +279,23 @@ a { color: inherit; }
     gap: 2rem;
     padding: 2rem var(--gutter-r) 3rem var(--gutter-l);
     background: var(--ink);
+    overflow-y: auto;
+    overscroll-behavior: contain;
     transform: translateY(-8px);
     opacity: 0;
     visibility: hidden;
+  }
+  /* Transitions only while the user toggles the menu (class set in site.js),
+     so the menu does not flash when the viewport crosses the breakpoint. */
+  .site-header.menu-anim .nav {
     transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s linear 0.25s;
   }
   .site-header.menu-open .nav {
     opacity: 1;
     visibility: visible;
     transform: none;
+  }
+  .site-header.menu-anim.menu-open .nav {
     transition: opacity 0.25s ease, transform 0.25s ease;
   }
   .nav__links { flex-direction: column; gap: 0; }
@@ -583,7 +611,9 @@ a { color: inherit; }
   transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
 }
 .offer__icon svg { width: 1.5rem; height: 1.5rem; }
-.offer__item:hover .offer__icon { background: var(--signal); color: #fff; transform: rotate(-8deg); }
+@media (hover: hover) {
+  .offer__item:hover .offer__icon { background: var(--signal); color: #fff; transform: rotate(-8deg); }
+}
 .offer__item h3 {
   margin: 0;
   padding-top: 0.55rem;
@@ -642,7 +672,9 @@ a { color: inherit; }
   transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.4s ease;
   filter: grayscale(0.35);
 }
-.kader__card:hover img { transform: scale(1.05); filter: grayscale(0); }
+@media (hover: hover) {
+  .kader__card:hover img { transform: scale(1.05); filter: grayscale(0); }
+}
 .kader__frame::after {
   content: "";
   position: absolute;
@@ -725,7 +757,9 @@ a { color: inherit; }
   overflow: hidden;
   transition: border-color 0.25s ease, background 0.25s ease;
 }
-.step:hover { border-color: rgba(125, 140, 255, 0.5); background: rgba(53, 80, 255, 0.05); }
+@media (hover: hover) {
+  .step:hover { border-color: rgba(125, 140, 255, 0.5); background: rgba(53, 80, 255, 0.05); }
+}
 .step__num {
   font-family: var(--display);
   font-size: 5.5rem;
@@ -898,7 +932,9 @@ a { color: inherit; }
 }
 .site-footer__row nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; }
 .site-footer__row a { text-decoration: none; color: var(--mute); transition: color 0.2s ease; }
-.site-footer__row a:hover { color: var(--chalk); }
+@media (hover: hover) {
+  .site-footer__row a:hover { color: var(--chalk); }
+}
 
 /* ==========================================================================
    Legal pages (Impressum, Datenschutz)
@@ -940,6 +976,9 @@ a { color: inherit; }
 
 .reveal { transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); }
 .reveal.is-pending { opacity: 0; transform: translateY(28px); }
+[data-reveal-group] > :nth-child(2) .reveal { transition-delay: 0.08s; }
+[data-reveal-group] > :nth-child(3) .reveal { transition-delay: 0.16s; }
+[data-reveal-group] > :nth-child(4) .reveal { transition-delay: 0.24s; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
