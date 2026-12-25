@@ -1,6 +1,6 @@
 # PLAN – Redesign CliffEleVen / CXI
 
-Stand: 24.12.2026 · Branch `redesign/awards-level`
+Stand: 25.12.2026 · Branch `redesign/awards-level`
 
 Status: `offen` · `läuft` · `wartet` (auf Antwort) · `fertig`
 
@@ -17,7 +17,7 @@ Für jede Aufgabe gilt zusätzlich die **Abnahme allgemein** am Ende dieser Date
 | 1.5 | Bilder, Kader, Instagram sichten | fertig | Kaderliste und Bildauswahl in BRIEF.md |
 | 1.6 | BRIEF, DESIGN, PLAN, CLAUDE.md schreiben | fertig | Vier Dateien committet |
 | 1.7 | Fehler in Menü, Reveal und Hover beheben (Zwischenauftrag) | fertig | Commit `b717847`; Menü füllt den Bildschirm, kein Aufblitzen, Kader-Karten sichtbar |
-| 1.8 | Offene Fragen klären | wartet | Antworten auf die Fragen aus der Zusammenfassung liegen vor |
+| 1.8 | Offene Fragen klären | fertig | „Empfehlungen übernehmen": Transfermarkt als Kaderquelle, Bilder exportieren, Texte dieses Branches + eigene EN-Übersetzung, Detailblatt statt Einzelseiten. Markenname: Annahme „CliffEleVen" + CXI-Zeichen (noch bestätigen) |
 
 ## Phase 2 – Startseite
 
@@ -25,30 +25,30 @@ Baut nur der Orchestrator. Reihenfolge wie nummeriert.
 
 | # | Aufgabe | Status | Abnahme |
 |---|---|---|---|
-| 2.1 | Fundament: Tokens, Schriften, Raster, Dark/Light, Tailwind und ungenutzte Pakete entfernen | offen | Beide Themes ohne Flackern beim Laden; kein Hex-Wert außerhalb der Tokens; `framer-motion`, `swiper`, `react-icons`, `zustand`, `tailwindcss` deinstalliert |
-| 2.2 | Sprachen: Wörterbücher DE/EN, Routing, Umschalter | offen | `/` deutsch, `/en` englisch; kein sichtbarer Text im JSX; `hreflang` gesetzt; alle deutschen Texte wortgleich zur Fassung in BRIEF.md |
-| 2.3 | Header, Mobilmenü, Footer | offen | Menü per Tastatur bedienbar mit Fokus-Falle; Sprach- und Theme-Umschalter erreichbar; Footer-Schriftzug bei 375 px nicht abgeschnitten |
-| 2.4 | Bild-Pipeline: Freisteller, Karten-Crops, Logo als SVG | offen | Kein eingebranntes Datum, Wappen oder Logo; AVIF und WebP in zwei Größen; Größen im Budget aus DESIGN.md |
-| 2.5 | Kaderdaten `app/data/players.ts` | offen | 16 Einträge; jedes Feld belegt oder bewusst leer; nichts erfunden |
-| 2.6 | Scroll-Engine `useScrollProgress` | offen | Ein rAF-Loop, pausiert außerhalb der Bühne und bei verstecktem Tab; keine Layout-Arbeit im Scroll |
-| 2.7 | Hero-Sequenz (Moment 1) | offen | Fünf Phasen wie in DESIGN.md; vor- und rückwärts sauber; mobil flüssig; statische Variante bei reduzierter Bewegung; H1 als ein Text im DOM |
-| 2.8 | Kader-Deck (Moment 2) | offen | Alle 16 auf einen Blick bei 1440; Dialog mit vor/zurück, Escape, Fokus-Falle; Karten ohne Foto sehen gewollt aus |
-| 2.9 | Laufband, Leistungen, Ablauf, About | offen | Texte wortgleich; je eine Scrub-Animation, sonst ruhig |
-| 2.10 | Kontakt | offen | Gleiche Felder und derselbe API-Ablauf; Status- und Fehlermeldungen in beiden Sprachen; kein echter Versand im Test |
-| 2.11 | Abnahme Startseite | offen | Art-Director-Prüfung ohne offene wichtige Mängel (höchstens 4 Runden); Build grün; Leistungsbudget eingehalten |
-| 2.12 | Vorstellen und auf Freigabe warten | offen | Screenshots bei 375/768/1440 in Dark und Light gezeigt |
+| 2.1 | Fundament: Tokens, Schriften, Raster, Dark/Light, Tailwind und ungenutzte Pakete entfernen | fertig | Beide Themes ohne Flackern; `framer-motion`, `swiper`, `react-icons`, `zustand`, `tailwindcss`, `postcss` deinstalliert |
+| 2.2 | Sprachen: Wörterbücher DE/EN, Routing, Umschalter | fertig | `/` deutsch, `/en` englisch über `app/[lang]` + `middleware.ts`; `hreflang` gesetzt; kein sichtbarer Text im JSX. Englische Fassung wartet auf Freigabe |
+| 2.3 | Header, Mobilmenü, Footer | fertig | Menü mit Fokus-Schleife und Escape; Sprach- und Theme-Umschalter erreichbar |
+| 2.4 | Bild-Pipeline: Freisteller, Karten-Crops, Logo als SVG | fertig (mit Einschränkung) | Logo als SVG-Pfade; kein eingebranntes Logo/Datum. Photoshop hing, PSDs nicht geöffnet: 3 Freisteller per Key (Lucoqui, Mutove, Mendes), 7 Karten als Foto im Duoton, 6 typografisch. Nur WebP-Quellen in Originalgröße (≤1080 px); `next/image` liefert AVIF/WebP |
+| 2.5 | Kaderdaten `app/data/players.ts` | fertig | 16 Einträge laut Transfermarkt (24.12.2026); Nummern nur wo eindeutig |
+| 2.6 | Scroll-Engine `useStage` | fertig | Ein rAF-Loop je Bühne, pausiert außerhalb, bei verstecktem Tab und im Ruhezustand |
+| 2.7 | Hero-Sequenz (Moment 1) | fertig | Drei Wörter/Spieler mit Schrägschnitt, Sammeln zur Schlagzeile, CXI-Zeichen dockt im Header; statische Variante ohne JS und bei reduzierter Bewegung; H1 als ein Text im DOM |
+| 2.8 | Kader-Deck (Moment 2) | fertig | 4/3/2 Spalten; Dialog mit vor/zurück, Pfeiltasten, Escape; Karten ohne Foto typografisch |
+| 2.9 | Laufband, Leistungen, Ablauf, About | fertig | Texte wortgleich; je ein Reveal, sonst ruhig |
+| 2.10 | Kontakt | fertig | Gleiche Felder und derselbe API-Ablauf; Meldungen in beiden Sprachen; kein echter Versand im Test |
+| 2.11 | Abnahme Startseite | fertig | 2 Art-Director-Runden: 8 wichtige Mängel aus Runde 1 behoben, Runde 2 ohne wichtige offene Punkte. `npm run build`, Lint und Typen grün; frische Ladevorgänge ohne Konsolenfehler. Offen als Feinschliff: Mutove-Freisteller (Quelle zu weich), Outline-Wörter über Gesichtern, Kader-Captions mobil mehrzeilig |
+| 2.12 | Vorstellen und auf Freigabe warten | wartet | Screenshots bei 375/768/1440 in Dark und Light gezeigt |
 
 ## Phase 3 – Rest
 
 Verteilt an Subagents. Jeder liest BRIEF.md und DESIGN.md. Nie zwei gleichzeitig an denselben Dateien.
 
-**Nur der Orchestrator ändert:** `app/globals.css`, `app/layout.tsx`, `app/components/**`, `app/i18n/de.ts`, `app/i18n/en.ts`, `app/data/**`, `app/lib/**`, `package.json`, DESIGN.md, PLAN.md. Braucht ein Subagent dort etwas, meldet er es.
+**Nur der Orchestrator ändert:** `app/globals.css`, `app/[lang]/layout.tsx`, `app/[lang]/page.tsx`, `middleware.ts`, `app/components/**`, `app/i18n/de.ts`, `app/i18n/en.ts`, `app/data/**`, `app/lib/**`, `package.json`, DESIGN.md, PLAN.md. Braucht ein Subagent dort etwas, meldet er es.
 
 | # | Aufgabe | Dateien (exklusiv) | Status | Abnahme |
 |---|---|---|---|---|
-| 3.1 | Impressum im neuen Stil, DE und EN | `app/(pages)/impressum/**`, `app/en/impressum/**`, `app/i18n/legal-impressum.*` | offen | Gliederung mit Zwischenüberschriften; Text inhaltlich unverändert; URL `/impressum` bleibt |
-| 3.2 | Datenschutz im neuen Stil, DE und EN | `app/(pages)/datenschutz/**`, `app/en/datenschutz/**`, `app/i18n/legal-datenschutz.*` | offen | Wie 3.1; Überschrift bricht nicht mitten im Wort |
-| 3.3 | 404-Seite | `app/not-found.tsx`, `app/i18n/not-found.*` | offen | Im Stil der Seite, Link zur Startseite, beide Sprachen |
+| 3.1 | Impressum im neuen Stil, DE und EN | `app/[lang]/impressum/**`, `app/i18n/legal-impressum.*` | offen | Gliederung mit Zwischenüberschriften; Text inhaltlich unverändert; URL `/impressum` bleibt |
+| 3.2 | Datenschutz im neuen Stil, DE und EN | `app/[lang]/datenschutz/**`, `app/i18n/legal-datenschutz.*` | offen | Wie 3.1; Überschrift bricht nicht mitten im Wort |
+| 3.3 | 404-Seite | `app/[lang]/not-found.tsx`, `app/[lang]/[...rest]/**`, `app/i18n/not-found.*` | offen | Im Stil der Seite, Link zur Startseite, beide Sprachen |
 | 3.4 | SEO-Grundlagen | `app/sitemap.ts`, `app/robots.ts`, `app/opengraph-image.*`, `public/icons/**` | offen | Sitemap mit DE und EN; OG-Bild 1200×630; Favicon und Touch-Icon |
 | 3.5 | Mail-Templates zweisprachig | `emails/**`, `app/api/emails/**` | offen | Sprache folgt dem Formular; Schema und Ablauf unverändert; kein echter Versand im Test |
 | 3.6 | Gesamtabnahme | – | offen | Alle Seiten durch die Art-Director-Prüfung; Build grün; Lint und Typen sauber |

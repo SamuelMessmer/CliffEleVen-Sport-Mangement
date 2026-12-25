@@ -59,31 +59,31 @@ Referenz: https://www.roof.football/ – Prinzipien übernehmen, nichts kopieren
 
 ## Kader – Stand der Daten
 
-Belegt sind 14 von 16 Spielern. Fett = fehlt oder unsicher.
+Quelle: Transfermarkt-Profil der Agentur (`transfermarkt.de/cli11eleven-sport/beraterfirma/berater/8194`), geprüft am 24.12.2026. Dort stehen genau 16 Spieler. Die Daten liegen in `app/data/players.ts`.
 
-| # | Spieler | Verein | Nr. | Position | Card-Foto |
-|---|---|---|---|---|---|
-| 1 | Prince Owusu | CF Montréal | 9 | **fehlt** | ja |
-| 2 | Kevin Mutove | Borussia Dortmund II | **23 oder 29** | **fehlt** | ja (ideal) |
-| 3 | Djayson Mendes | SV Waldhof Mannheim | 35 | **fehlt** | ja (ideal) |
-| 4 | Anderson Lucoqui | FC Energie Cottbus | 24 | **fehlt** | ja (Rückenmotiv) |
-| 5 | Manchour Tebonou | RB Leipzig | **10 oder 14** | **fehlt** | ja |
-| 6 | Khadim Diouf | Salford City **(noch aktuell?)** | 10 | **fehlt** | **nein** |
-| 7 | Filip Ilic | 1. FC Bocholt **(vermutet)** | 38 | **fehlt** | ja |
-| 8 | Daniel Zormeier **(Vorname vermutet)** | SpVgg Hankofen | 20 | **fehlt** | ja (kein Porträt) |
-| 9 | Jason Osei Tutu | SpVgg Greuther Fürth **(I oder II?)** | **fehlt** | **fehlt** | ja |
-| 10 | Elijah **(Nachname fehlt)** | Waldhof Mannheim U21 | **fehlt** | **fehlt** | ja (kein Porträt) |
-| 11 | Edison Möstl | FC Bayern München (Nachwuchs) | 7 | RB/RW | **nein** (nur Unterschrift-Fotos) |
-| 12 | Sidney J. Lopes | SSV Jahn Regensburg | **fehlt** | Mittelfeld | **nein** |
-| 13 | Lorik Beciraj | FC Zürich | **fehlt** | **fehlt** | **nein** |
-| 14 | Görkem Aksoy | **fehlt** | **fehlt** | **fehlt** | **nein** |
-| 15 | **unbekannt** | | | | |
-| 16 | **unbekannt** | | | | |
+| # | Spieler | Verein | Position | Nr. |
+|---|---|---|---|---|
+| 1 | Prince Owusu | CF Montréal | Mittelstürmer | 9 |
+| 2 | Anderson Lucoqui | FC Energie Cottbus | Linker Verteidiger | 24 |
+| 3 | Kevin Mutove | Borussia Dortmund II | Mittelstürmer | – |
+| 4 | Djayson Mendes | SV Waldhof Mannheim | Linker Verteidiger | 35 |
+| 5 | Filip Ilic | 1. FC Bocholt | Defensives Mittelfeld | 38 |
+| 6 | Jason Osei-Tutu | SpVgg Greuther Fürth II | Mittelstürmer | – |
+| 7 | Manchour Tebonou | RB Leipzig U17 | Offensives Mittelfeld | – |
+| 8 | Daniel Zormeier | SpVgg Hankofen-Hailing | Zentrales Mittelfeld | 20 |
+| 9 | Terry Asare | SSV Reutlingen 05 | Rechtes Mittelfeld | – |
+| 10 | Elijah Rohr | SV Waldhof Mannheim U21 | Innenverteidiger | – |
+| 11 | Khadim Diop | Charlotte 49ers | Offensives Mittelfeld | – |
+| 12 | Chinedu Jibunor | Borussia Dortmund U17 | Mittelfeld | – |
+| 13 | Lorik Beciraj | FC Zürich U19 | Innenverteidiger | – |
+| 14 | Sidney Jose Lopes | SSV Jahn Regensburg U19 | Rechtes Mittelfeld | – |
+| 15 | Görkem Aksoy | SpVgg Bayreuth U19 | Mittelfeld | – |
+| 16 | Kevin Njie | Karriereende | Innenverteidiger | – |
 
-- Quelle 1–10: Dateinamen und Grafiken im Ordner `Photoshop/bearbeitete Bilder/IMAGE`. Quelle 11–14: nur Instagram `@cli11eleven`.
+- Rückennummern stammen aus euren eigenen Grafiken und sind nur gesetzt, wo sie eindeutig sind. Die Karte zeigt deshalb groß das Positionskürzel, die Nummer nur im Detailblatt.
+- **Zu klären:** Kevin Njie steht bei Transfermarkt mit „Karriereende" – soll er im Kader bleiben? Edison Möstl (FC Bayern, auf Instagram) steht nicht bei Transfermarkt und fehlt deshalb. Eure Grafiken nennen „Khadim Diouf, Salford City", Transfermarkt „Khadim Diop, Charlotte 49ers" – übernommen ist Transfermarkt.
 - „Sabitzer" ist kein Spieler, sondern der Name eures Matchday-Templates.
-- Die verbindliche Quelle wäre `transfermarkt.de/cli11eleven-sport/beraterfirma/berater/8194` (in beiden Instagram-Bios verlinkt). Sie wurde nicht geöffnet, weil das eine ausdrückliche Freigabe braucht.
-- Spieler ohne Foto bekommen eine typografische Karte (Nummer und Name), die bewusst gestaltet ist und nicht nach Platzhalter aussieht.
+- Spieler ohne Foto bekommen eine typografische Karte (Positionskürzel und Name), die bewusst gestaltet ist und nicht nach Platzhalter aussieht.
 
 ## Bildmaterial
 

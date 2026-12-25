@@ -1,0 +1,156 @@
+/* ==========================================================================
+   Squad — the deck of 16 collector cards
+   A dark stage in both themes. The slanted top and bottom edges only show
+   against a light page.
+   ========================================================================== */
+.squad {
+  position: relative;
+  background: var(--bg);
+  color: var(--text);
+  padding-block: calc(var(--section) + var(--cut) * 2);
+  clip-path: polygon(0 calc(var(--cut) * 2), 100% 0, 100% calc(100% - var(--cut) * 2), 0 100%);
+  background-image: radial-gradient(70% 40% at 80% 0%, var(--stage-brand-glow), transparent 70%);
+}
+
+.deck { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 12px; }
+.deck > li { min-width: 0; }
+.deck > li:nth-child(2n) { --d: 1; }
+@media (min-width: 768px) {
+  .deck { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 36px 16px; }
+  .deck > li:nth-child(4n + 1) { --d: 0; }
+  .deck > li:nth-child(4n + 2) { --d: 1; }
+  .deck > li:nth-child(4n + 3) { --d: 2; }
+  .deck > li:nth-child(4n) { --d: 3; }
+}
+@media (min-width: 1024px) { .deck { gap: 40px 24px; } }
+.deck__meta { margin-top: 12px; color: var(--text); display: grid; gap: 2px; }
+.deck__meta span { color: var(--text-mute); }
+
+/* ---------- card ---------- */
+.card {
+  --rx: 0deg; --ry: 0deg; --gx: 50%; --gy: 0%;
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  container-type: inline-size;
+  overflow: hidden;
+  text-align: left;
+  color: var(--text);
+  background: linear-gradient(165deg, var(--card-top) 0%, var(--card-mid) 52%, var(--bg) 100%);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%);
+  transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform 0.4s var(--ease-out);
+}
+.card::after {
+  /* edge light that follows the pointer */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(60% 50% at var(--gx) var(--gy), var(--stage-glow), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.3s var(--ease);
+  pointer-events: none;
+}
+.card__glyph {
+  position: absolute;
+  left: 50%;
+  top: 5%;
+  transform: translateX(-50%);
+  font-family: var(--body);
+  font-stretch: 125%;
+  font-style: italic;
+  font-weight: 800;
+  font-size: 40cqw;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--accent-text);
+  opacity: 0.55;
+  transition: opacity 0.3s var(--ease), color 0.3s var(--ease);
+}
+.card__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: 50% 100%;
+  filter: grayscale(1) contrast(1.12) brightness(0.9);
+  transition: filter 0.4s var(--ease), transform 0.6s var(--ease-out);
+  transform-origin: 50% 100%;
+}
+.card__img--photo { object-fit: cover; object-position: 50% 18%; }
+/* Blue duotone: one look for very different photos. Colour returns on hover. */
+.card__duo {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, var(--accent) 0%, var(--brand) 100%);
+  mix-blend-mode: color;
+  transition: opacity 0.4s var(--ease);
+}
+.card--type .card__duo { display: none; }
+.card__tint {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(0deg, var(--bg) 6%, color-mix(in srgb, var(--bg) 70%, transparent) 30%, transparent 58%),
+    linear-gradient(200deg, var(--stage-glow), transparent 55%);
+}
+.card--photo .card__tint { background: linear-gradient(0deg, var(--bg) 6%, color-mix(in srgb, var(--bg) 70%, transparent) 30%, transparent 58%), linear-gradient(180deg, color-mix(in srgb, var(--bg) 60%, transparent), transparent 24%); }
+/* On a full photo the position code sits on top of the picture. */
+.card--photo .card__glyph { z-index: 1; opacity: 0.6; -webkit-text-stroke-color: var(--text); mix-blend-mode: overlay; }
+.card--photo .card__duo, .card--photo .card__tint, .card--photo .card__idx, .card--photo .card__info { z-index: 2; }
+.card__idx { position: absolute; left: 6cqw; top: 6cqw; color: var(--text); }
+.card__info { position: absolute; left: 6cqw; right: 12cqw; bottom: 6cqw; display: grid; gap: 1.5cqw; }
+.card__first { color: var(--accent-text); font-size: max(0.625rem, 3.6cqw); }
+.card__last { font-family: var(--display); font-size: 17cqw; line-height: 0.9; text-transform: uppercase; overflow-wrap: anywhere; }
+
+/* Cards without a photo are typographic on purpose. */
+.card--type { background: linear-gradient(165deg, var(--brand) 0%, var(--card-top) 45%, var(--bg) 100%); }
+.card--type .card__glyph { top: 20%; font-size: 44cqw; opacity: 0.9; -webkit-text-stroke-width: 1.5px; }
+
+@media (hover: hover) {
+  .card:not(.card--static):hover::after { opacity: 1; }
+  .card:not(.card--static):hover .card__img { filter: none; transform: scale(1.04); }
+  .card:not(.card--static):hover .card__duo { opacity: 0; }
+  .card:not(.card--static):hover .card__glyph { opacity: 1; color: var(--accent-soft); }
+}
+.card:not(.card--static):active { transform: perspective(900px) scale(0.98); }
+.card--static .card__img { filter: none; }
+.card--static .card__duo { opacity: 0; }
+/* The sheet prints the name next to the card, so the card keeps only its picture. */
+.card--static .card__info { display: none; }
+.card--static { clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%); }
+
+/* ---------- detail sheet ---------- */
+.sheet {
+  width: min(100vw, 980px);
+  max-width: none;
+  max-height: 100dvh;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: var(--surface);
+  color: var(--text);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.sheet::backdrop { background: color-mix(in srgb, var(--stage-bg) 82%, transparent); }
+.sheet[open] { animation: sheet-in 0.5s var(--ease-out) both; }
+.sheet__inner { position: relative; display: grid; gap: 20px; padding: 12px 20px 28px; }
+.sheet__inner > .card { max-width: 220px; justify-self: center; }
+/* On phones the sheet fills the screen, so it does not jump while paging. */
+@media (max-width: 767px) { .sheet { width: 100vw; height: 100dvh; margin: 0; } }
+.sheet__body { display: grid; gap: 20px; align-content: center; min-width: 0; }
+.sheet__name { font-size: clamp(2.75rem, 9vw, 5.5rem); overflow-wrap: anywhere; }
+.sheet__name span { display: block; font-family: var(--mono); font-size: 0.8125rem; letter-spacing: 0.14em; line-height: 1.6; color: var(--accent-text); }
+.sheet__facts > div { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 12px; padding-block: 12px; border-top: 1px solid var(--line); align-items: baseline; }
+.sheet__facts > div:last-child { border-bottom: 1px solid var(--line); }
+.sheet__nav { display: flex; gap: 12px; }
+.sheet__close { position: sticky; top: 12px; z-index: 3; justify-self: end; grid-column: 1 / -1; background: var(--surface); }
+@media (min-width: 768px) {
+  .sheet__inner { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); gap: 16px 48px; padding: 20px 56px 56px; }
+  .sheet__inner > .card { max-width: none; justify-self: stretch; }
+}
+@keyframes sheet-in { from { opacity: 0; transform: translateY(24px); } }

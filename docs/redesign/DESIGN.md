@@ -148,12 +148,12 @@ Spur 420svh (mobil 340svh) mit Sticky-Bühne von 100lvh. Fortschritt `p` von 0 b
 
 ## Technik
 
-- **Animation:** eigener kleiner Hook `useScrollProgress`, der pro Bühne `--p` als CSS-Variable setzt; die Choreografie steht im CSS. IntersectionObserver für zeitbasierte Reveals. Keine Animationsbibliothek.
+- **Animation:** eigener kleiner Hook `useStage` (`app/lib/useStage.ts`), der pro Bühne den geglätteten Fortschritt als CSS-Variablen setzt; die Choreografie steht im CSS. IntersectionObserver für zeitbasierte Reveals. Keine Animationsbibliothek.
 - **Struktur:** Sektionen als eigene Komponenten unter `app/components/sections/`; nur was interagiert, ist Client Component.
-- **Daten:** `app/data/players.ts` (typisiert): `slug`, `name`, `number`, `position`, `club`, `image`, optional `born`, `nation`, `link`.
+- **Daten:** `app/data/players.ts` (typisiert): `slug`, `first`, `last`, `position`, `club`, `nation`, optional `number`, `image`.
 - **Sprachen:** Wörterbücher `app/i18n/de.ts` und `app/i18n/en.ts`; kein sichtbarer Text im JSX. DE auf den bestehenden URLs, EN unter `/en/…`, `hreflang` gesetzt.
 - **Theme:** `data-theme` am `<html>`, Inline-Script vor dem ersten Paint gegen Flackern, `theme-color` je Modus.
-- **Styles:** Tokens und Basis in `app/globals.css`, je Sektion ein CSS-Modul. Tailwind wird entfernt (wird nur als Reset genutzt).
+- **Styles:** Tokens und Basis in `app/globals.css`, je Sektion eine eigene CSS-Datei unter `app/components/sections/` (BEM-Klassen, keine CSS-Module). Tailwind ist entfernt.
 
 ## Leistungsbudget
 
