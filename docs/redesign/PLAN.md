@@ -36,7 +36,7 @@ Baut nur der Orchestrator. Reihenfolge wie nummeriert.
 | 2.9 | Laufband, Leistungen, Ablauf, About | fertig | Texte wortgleich; je ein Reveal, sonst ruhig |
 | 2.10 | Kontakt | fertig | Gleiche Felder und derselbe API-Ablauf; Meldungen in beiden Sprachen; kein echter Versand im Test |
 | 2.11 | Abnahme Startseite | fertig | 2 Art-Director-Runden: 8 wichtige Mängel aus Runde 1 behoben, Runde 2 ohne wichtige offene Punkte. `npm run build`, Lint und Typen grün; frische Ladevorgänge ohne Konsolenfehler. Offen als Feinschliff: Mutove-Freisteller (Quelle zu weich), Outline-Wörter über Gesichtern, Kader-Captions mobil mehrzeilig |
-| 2.12 | Vorstellen und auf Freigabe warten | wartet | Screenshots bei 375/768/1440 in Dark und Light gezeigt |
+| 2.12 | Vorstellen und auf Freigabe warten | fertig – freigegeben am 25.12.2026, Mutove-Freisteller nachgebessert | Screenshots bei 375/768/1440 in Dark und Light gezeigt |
 
 ## Phase 3 – Rest
 
@@ -46,12 +46,12 @@ Verteilt an Subagents. Jeder liest BRIEF.md und DESIGN.md. Nie zwei gleichzeitig
 
 | # | Aufgabe | Dateien (exklusiv) | Status | Abnahme |
 |---|---|---|---|---|
-| 3.1 | Impressum im neuen Stil, DE und EN | `app/[lang]/impressum/**`, `app/i18n/legal-impressum.*` | offen | Gliederung mit Zwischenüberschriften; Text inhaltlich unverändert; URL `/impressum` bleibt |
-| 3.2 | Datenschutz im neuen Stil, DE und EN | `app/[lang]/datenschutz/**`, `app/i18n/legal-datenschutz.*` | offen | Wie 3.1; Überschrift bricht nicht mitten im Wort |
-| 3.3 | 404-Seite | `app/[lang]/not-found.tsx`, `app/[lang]/[...rest]/**`, `app/i18n/not-found.*` | offen | Im Stil der Seite, Link zur Startseite, beide Sprachen |
-| 3.4 | SEO-Grundlagen | `app/sitemap.ts`, `app/robots.ts`, `app/opengraph-image.*`, `public/icons/**` | offen | Sitemap mit DE und EN; OG-Bild 1200×630; Favicon und Touch-Icon |
-| 3.5 | Mail-Templates zweisprachig | `emails/**`, `app/api/emails/**` | offen | Sprache folgt dem Formular; Schema und Ablauf unverändert; kein echter Versand im Test |
-| 3.6 | Gesamtabnahme | – | offen | Alle Seiten durch die Art-Director-Prüfung; Build grün; Lint und Typen sauber |
+| 3.1 | Impressum im neuen Stil, DE und EN | `app/[lang]/impressum/**`, `app/i18n/legal-impressum.*` | fertig – 8 Abschnitte über `LegalPage`, EN übersetzt; Platzhalter und veraltete Verweise (TMG/RStV, EU-OS-Plattform) unverändert | Gliederung mit Zwischenüberschriften; Text inhaltlich unverändert; URL `/impressum` bleibt |
+| 3.2 | Datenschutz im neuen Stil, DE und EN | `app/[lang]/datenschutz/**`, `app/i18n/legal-datenschutz.*` | fertig – 7 Abschnitte, H1 bricht nur an der Wortfuge; Text nennt Cookies, aber weder Resend noch Hoster (inhaltlich offen) | Wie 3.1; Überschrift bricht nicht mitten im Wort |
+| 3.3 | 404-Seite | `app/[lang]/not-found.tsx`, `app/[lang]/[...rest]/**`, `app/i18n/not-found.*` | fertig – Catch-all + `not-found.tsx`, Status 404 in Dev und Produktion, beide Sprachen | Im Stil der Seite, Link zur Startseite, beide Sprachen |
+| 3.4 | SEO-Grundlagen | `app/sitemap.ts`, `app/robots.ts`, `app/opengraph-image.*`, `public/icons/**` | fertig – Sitemap, robots, OG-Bild, Icons, Manifest; Domain fehlt (`NEXT_PUBLIC_SITE_URL`) | Sitemap mit DE und EN; OG-Bild 1200×630; Favicon und Touch-Icon |
+| 3.5 | Mail-Templates zweisprachig | `emails/**`, `app/api/emails/**` | fertig – Bestätigung folgt der Formularsprache, Team-Mail deutsch mit Sprachhinweis; nur lokal gerendert, kein Versand | Sprache folgt dem Formular; Schema und Ablauf unverändert; kein echter Versand im Test |
+| 3.6 | Gesamtabnahme | – | fertig – Art-Director-Prüfung der Unterseiten: 1 wichtiger Mangel (Datenschutz-H1) behoben; Build, Lint, Typen grün | Alle Seiten durch die Art-Director-Prüfung; Build grün; Lint und Typen sauber |
 
 ## Abnahme allgemein
 

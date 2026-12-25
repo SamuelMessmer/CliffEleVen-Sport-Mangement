@@ -325,20 +325,10 @@ html:not([data-header]):has(.hero) .site-header::before { opacity: 0; }
 .site-footer__big span { color: var(--accent-text); -webkit-text-stroke: 0; }
 .site-footer__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; padding-top: 24px; border-top: 1px solid var(--line); }
 .site-footer__row nav { display: flex; flex-wrap: wrap; gap: 8px 24px; }
-.site-footer__row a { text-decoration: none; }
+.site-footer__row a { text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
 @media (hover: hover) { .site-footer__row a:hover { color: var(--text); } }
 .site-footer .logo { opacity: 1; }
 @media (min-width: 1500px) { .site-footer__big { font-size: 172px; } }
-
-/* ==========================================================================
-   Legal pages (restyled in phase 3)
-   ========================================================================== */
-.legal { padding-block: calc(var(--header-h) + 64px) var(--section); }
-.legal h1 { font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: clamp(2.25rem, 7vw, 5rem); line-height: 0.95; margin-bottom: 32px; overflow-wrap: anywhere; hyphens: auto; }
-.legal .wrap { max-width: 46rem; }
-.legal p { margin-bottom: 1rem; color: var(--text-mute); }
-.legal b, .legal strong, .legal .font-bold { color: var(--text); font-weight: 700; }
-.legal a { color: var(--accent-text); }
 
 /* ==========================================================================
    Reduced motion

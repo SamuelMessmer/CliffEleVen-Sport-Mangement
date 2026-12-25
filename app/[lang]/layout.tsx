@@ -6,6 +6,7 @@ import Header from "../components/Header";
 import Footer from "../components/Footer";
 import Reveal from "../components/Reveal";
 import { getDict, isLocale, locales, localePath } from "../i18n";
+import { siteUrl } from "../lib/site";
 
 // next/font downloads the fonts at build time and serves them from this
 // domain, so no visitor data is sent to Google.
@@ -33,7 +34,15 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   return {
     title: t.title,
     description: t.description,
-    icons: { icon: "/favicon.png" },
+    metadataBase: new URL(siteUrl),
+    manifest: "/site.webmanifest",
+    icons: {
+      icon: [
+        { url: "/favicon.png", type: "image/png", sizes: "48x48" },
+        { url: "/icons/icon-192.png", type: "image/png", sizes: "192x192" },
+      ],
+      apple: [{ url: "/icons/apple-touch-icon.png", sizes: "180x180" }],
+    },
     alternates: {
       canonical: localePath(lang, "/"),
       languages: { de: "/", en: "/en", "x-default": "/" },
@@ -41,9 +50,13 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     openGraph: {
       title: t.ogTitle,
       description: t.ogDescription,
+      url: localePath(lang, "/"),
+      siteName: "CliffEleVen",
       locale: lang === "de" ? "de_DE" : "en_GB",
       type: "website",
+      images: [{ url: "/og/og.jpg", width: 1200, height: 630, alt: t.ogTitle, type: "image/jpeg" }],
     },
+    twitter: { card: "summary_large_image", title: t.ogTitle, description: t.ogDescription, images: ["/og/og.jpg"] },
   };
 }
 

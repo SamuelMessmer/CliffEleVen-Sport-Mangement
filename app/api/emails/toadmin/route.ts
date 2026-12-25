@@ -20,13 +20,8 @@ export async function POST(req: NextRequest) {
     from: "onboarding@resend.dev",
     to: ["samuel.messmer@web.de"],
     subject: "Neue Kunden Anfrage auf deiner Website!",
-    react: Info(
-      body.firstname,
-      body.lastname,
-      body.email,
-      body.telephoneNumber,
-      body.message
-    ),
+    // The mail itself stays German; `lang` tells the team which language to answer in.
+    react: Info(body),
   });
 
   if (error)

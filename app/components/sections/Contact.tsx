@@ -17,7 +17,7 @@ export default function Contact({ lang, t }: { lang: Locale; t: Dict["contact"] 
   const pending = status.state === "pending";
 
   // Same flow as before: the notification to the team has to succeed, the
-  // confirmation to the sender is best effort. Fields and schema are unchanged.
+  // confirmation to the sender is best effort. Fields are unchanged; the page language is sent along.
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const form = e.currentTarget;
@@ -29,6 +29,8 @@ export default function Contact({ lang, t }: { lang: Locale; t: Dict["contact"] 
       email: value("email"),
       telephoneNumber: value("telephoneNumber"),
       message: value("message"),
+      // Tells the mail routes which language to answer in.
+      lang,
     };
     const post = (url: string) =>
       fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });

@@ -1,164 +1,164 @@
-import {
-  Body,
-  Container,
-  Head,
-  Hr,
-  Html,
-  Preview,
-  Row,
-  Section,
-  Text,
-  Heading,
-} from "@react-email/components";
+import { Column, Heading, Link, Row, Text } from "@react-email/components";
 import * as React from "react";
+import { Layout, color, styles, type MailLang } from "./_components/Layout";
 
-export const Info = (
-  firstname: string,
-  lastname: string,
-  email: string,
-  telephoneNumber: string,
-  message: string
-) => (
-  <Html>
-    <Head />
-    <Preview>CliffEleVen-Sport</Preview>
-    <Body style={main}>
-      <Container style={container}>
-        <Section>
-          <Row>
-            <Heading
-              style={{
-                ...paragraph,
-                fontSize: "20px",
-                fontWeight: "bold",
-                marginLeft: "15px",
-                marginTop: "20px",
-                marginBottom: "-10px",
-              }}
-            >
-              CliffEleVen - Sport Management
-            </Heading>
-          </Row>
-        </Section>
+type InfoProps = {
+  firstname: string;
+  lastname: string;
+  email: string;
+  telephoneNumber: string;
+  message: string;
+  /** Language of the page the request was sent from. */
+  lang?: MailLang;
+};
 
-        <Section style={paragraphContent}>
-          <Hr style={hr} />
-          <Text style={paragraph}>
-            Du hast eine Neue Anfrage von deiner Website bekommen. Hier sind
-            wichtige Daten die von dieser Person übermittelt wurden:
-          </Text>
+// The team mail is always German: the recipient is the team, not the visitor.
+const copy = {
+  preview: "Neue Anfrage von {name} über das Kontaktformular.",
+  label: "Neue Anfrage",
+  heading: "Neue Anfrage über deine Website",
+  intro:
+    "Du hast eine neue Anfrage über das Kontaktformular bekommen. Das hat die Person übermittelt:",
+  langLabel: "Sprache der Anfrage",
+  lang: {
+    de: { name: "Deutsch", hint: "Die Anfrage kam über die deutsche Seite – bitte auf Deutsch antworten." },
+    en: { name: "Englisch", hint: "Die Anfrage kam über die englische Seite – bitte auf Englisch antworten." },
+  } satisfies Record<MailLang, { name: string; hint: string }>,
+  firstname: "Vorname",
+  lastname: "Nachname",
+  email: "E-Mail",
+  phone: "Telefonnummer",
+  noPhone: "Keine Telefonnummer angegeben",
+  message: "Nachricht",
+  noMessage: "Keine Nachricht angegeben",
+  footer:
+    "Automatisch gesendet vom Kontaktformular der CliffEleVen-Website. Antworte bitte an die oben genannte E-Mail-Adresse – eine Antwort auf diese Mail erreicht die Person nicht.",
+  address: "© CliffEleVen – Sportmanagement, Stuttgart, Wiesenstraße 132",
+};
 
-          <Text style={{ ...heading, marginBottom: "-20px" }}>Vorname:</Text>
-          <Text style={paragraph}>{`${firstname}`}</Text>
-
-          <Text style={{ ...heading, marginBottom: "-20px" }}>Nachname:</Text>
-          <Text style={paragraph}>{lastname}</Text>
-
-          <Text style={{ ...heading, marginBottom: "-20px" }}>E-Mail:</Text>
-          <Text style={paragraph}>{email}</Text>
-
-          <Text style={{ ...heading, marginBottom: "-20px" }}>
-            Telefonnummer:
-          </Text>
-          <Text style={paragraph}>{telephoneNumber === "" ? "Keine Telefonnummer angegeben" : telephoneNumber}</Text>
-
-          <Text style={{ ...heading, marginBottom: "-20px" }}>Nachricht:</Text>
-          <Text style={paragraph}>{message}</Text>
-        </Section>
-
-        <Section style={{ ...paragraphContent, paddingBottom: 30 }}>
-          <Hr style={hr} />
-          <Text
-            style={{
-              ...paragraph,
-              fontSize: "12px",
-              textAlign: "center",
-              margin: 0,
-            }}
-          >
-            © CliffEleVen - Sportmanagement Stuttgart WiesenStraße 132
-          </Text>
-          <Text
-            style={{
-              ...paragraph,
-              fontSize: "12px",
-              textAlign: "center",
-              margin: 0,
-            }}
-          >
-            Wir sichern dir zu, dass deinen Daten mit größter Sorgfalt behandelt
-            werden und ausschließlich gemäß den geltenden Datenschutzrichtlinien
-            verarbeitet sowie weder unberechtigt gespeichert noch weitergegeben
-            werden.
-          </Text>
-        </Section>
-      </Container>
-    </Body>
-  </Html>
+/** One labelled value with a hairline above it. */
+const Field = ({ label, children }: { label: string; children: React.ReactNode }) => (
+  <Row>
+    <Column style={field}>
+      <Text style={{ ...styles.label, color: color.mute }}>{label}</Text>
+      {children}
+    </Column>
+  </Row>
 );
+
+/** Notification to the team about a new request from the contact form. */
+export const Info = ({
+  firstname,
+  lastname,
+  email,
+  telephoneNumber,
+  message,
+  lang = "de",
+}: InfoProps) => {
+  const language = copy.lang[lang];
+  const phone = telephoneNumber.trim();
+  // Line breaks become <br> so they also survive in clients without
+  // `white-space: pre-wrap`. React escapes the text itself.
+  const lines = message.trim() === "" ? [] : message.split(/\r\n|\r|\n/);
+
+  return (
+    <Layout
+      lang="de"
+      preview={copy.preview.replace("{name}", () => `${firstname} ${lastname}`)}
+      label={copy.label}
+      footer={
+        <>
+          <Text style={styles.small}>{copy.footer}</Text>
+          <Text style={styles.small}>{copy.address}</Text>
+        </>
+      }
+    >
+      <Heading as="h1" style={styles.heading}>
+        {copy.heading}
+      </Heading>
+      <Text style={styles.text}>{copy.intro}</Text>
+
+      <Row style={{ margin: "24px 0 28px" }}>
+        <Column style={languageBox}>
+          <Text style={styles.label}>{copy.langLabel}</Text>
+          <Text style={{ ...styles.text, margin: 0 }}>
+            <strong>{language.name}</strong>
+          </Text>
+          <Text style={{ ...styles.text, margin: 0, fontSize: "14px", lineHeight: "22px", color: color.mute }}>
+            {language.hint}
+          </Text>
+        </Column>
+      </Row>
+
+      <Field label={copy.firstname}>
+        <Text style={value}>{firstname}</Text>
+      </Field>
+      <Field label={copy.lastname}>
+        <Text style={value}>{lastname}</Text>
+      </Field>
+      <Field label={copy.email}>
+        <Text style={value}>
+          <Link href={`mailto:${email}`} style={link}>
+            {email}
+          </Link>
+        </Text>
+      </Field>
+      <Field label={copy.phone}>
+        <Text style={phone === "" ? empty : value}>{phone === "" ? copy.noPhone : phone}</Text>
+      </Field>
+      <Field label={copy.message}>
+        {lines.length === 0 ? (
+          <Text style={empty}>{copy.noMessage}</Text>
+        ) : (
+          <Text style={{ ...value, whiteSpace: "pre-wrap" }}>
+            {lines.map((line, index) => (
+              <React.Fragment key={index}>
+                {index > 0 && <br />}
+                {line}
+              </React.Fragment>
+            ))}
+          </Text>
+        )}
+      </Field>
+    </Layout>
+  );
+};
+
+// Sample data for the local preview (`npm run email`).
+Info.PreviewProps = {
+  firstname: "Jonas",
+  lastname: "Beispiel",
+  email: "jonas@example.com",
+  telephoneNumber: "+49 123 456789",
+  message: "Hallo,\n\nich spiele in der U19 und suche einen Berater.\n\nViele Grüße\nJonas",
+  lang: "en",
+} satisfies InfoProps;
 
 export default Info;
 
-const main = {
-  backgroundColor: "#dbddde",
-  fontFamily:
-    '-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Oxygen-Sans,Ubuntu,Cantarell,"Helvetica Neue",sans-serif',
+const languageBox: React.CSSProperties = {
+  padding: "14px 16px",
+  border: `1px solid ${color.accent}`,
 };
 
-const sectionLogo = {
-  padding: "0 40px",
+const field: React.CSSProperties = {
+  padding: "14px 0 16px",
+  borderTop: `1px solid ${color.line}`,
 };
 
-const headerBlue = {
-  marginTop: "-1px",
+const value: React.CSSProperties = {
+  ...styles.text,
+  margin: 0,
+  wordBreak: "break-word",
+  overflowWrap: "anywhere",
 };
 
-const container = {
-  margin: "30px auto",
-  backgroundColor: "#fff",
-  borderRadius: 5,
-  overflow: "hidden",
+const empty: React.CSSProperties = {
+  ...value,
+  color: color.mute,
 };
 
-const containerContact = {
-  backgroundColor: "#f0fcff",
-  width: "90%",
-  borderRadius: "5px",
-  overflow: "hidden",
-  paddingLeft: "20px",
-};
-
-const heading = {
-  fontSize: "14px",
-  lineHeight: "26px",
-  fontWeight: "700",
-  color: "#004dcf",
-};
-
-const paragraphContent = {
-  padding: "0 40px",
-};
-
-const paragraphList = {
-  paddingLeft: 40,
-};
-
-const paragraph = {
-  fontSize: "14px",
-  lineHeight: "22px",
-  color: "#3c4043",
-};
-
-const link = {
-  ...paragraph,
-  color: "#004dcf",
-};
-
-const hr = {
-  borderColor: "#e8eaed",
-  margin: "20px 0",
-};
-
-const footer = {
-  maxWidth: "100%",
+const link: React.CSSProperties = {
+  color: color.accentText,
+  textDecoration: "underline",
 };

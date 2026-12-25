@@ -121,10 +121,14 @@ export default function Header({ lang, t }: { lang: Locale; t: Dict["nav"] }) {
     </button>
   );
 
+  // A plain link on purpose: the other language is a different root layout,
+  // and a client-side switch would rebuild <html> without the theme and
+  // motion flags that the inline script sets before paint.
   const langLink = (
-    <Link className="pill label" href={otherHref} hrefLang={other} aria-label={t.switchTo} onClick={() => setOpen(false)}>
+    // eslint-disable-next-line @next/next/no-html-link-for-pages
+    <a className="pill label" href={otherHref} hrefLang={other} aria-label={t.switchTo}>
       {other.toUpperCase()}
-    </Link>
+    </a>
   );
 
   return (

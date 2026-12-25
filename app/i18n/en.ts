@@ -156,7 +156,7 @@ export const en: Dict = {
     big: ["Catch your", "dreams"],
     legalNav: "Legal",
     contact: "Contact",
-    imprint: "Imprint",
+    imprint: "Legal notice",
     privacy: "Privacy",
     rights: "CliffEleVen. All rights reserved.",
   },
