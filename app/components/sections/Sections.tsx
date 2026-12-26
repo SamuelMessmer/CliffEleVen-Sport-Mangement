@@ -70,7 +70,7 @@ export function Services({ t }: { t: Dict["services"] }) {
         <div className="offer">
           <figure className="offer__media">
             <div className="offer__frame" data-reveal="slash">
-              <Image src="/images/moments/moment-1.webp" alt={t.imageAlt} width={960} height={1200} sizes="(max-width: 1023px) 100vw, 40vw" />
+              <Image src="/images/moments/moment-owusu.webp" alt={t.imageAlt} width={1080} height={1350} sizes="(max-width: 1023px) 100vw, 40vw" />
             </div>
             <figcaption className="label">
               <b>{t.badgeLabel}</b>

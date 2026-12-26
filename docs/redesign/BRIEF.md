@@ -78,10 +78,10 @@ Quelle: Transfermarkt-Profil der Agentur (`transfermarkt.de/cli11eleven-sport/be
 | 13 | Lorik Beciraj | FC Zürich U19 | Innenverteidiger | – |
 | 14 | Sidney Jose Lopes | SSV Jahn Regensburg U19 | Rechtes Mittelfeld | – |
 | 15 | Görkem Aksoy | SpVgg Bayreuth U19 | Mittelfeld | – |
-| 16 | Edison Möstl | FC Bayern München | offen | – |
+| 16 | Edison Möstl | FC Bayern München | Rechter Verteidiger / Rechtsaußen | – |
 
 - Rückennummern stammen aus euren eigenen Grafiken und sind nur gesetzt, wo sie eindeutig sind. Die Karte zeigt deshalb groß das Positionskürzel, die Nummer nur im Detailblatt.
-- **Entschieden am 26.12.2026 (Cliff):** Kevin Njie ist raus, Edison Möstl (FC Bayern München, Unterschrift am 13.12.2026) ist drin. Möstl steht nicht bei Transfermarkt; Position und Nationalität fehlen noch und werden auf der Karte weggelassen, bis sie bestätigt sind.
+- **Entschieden am 26.12.2026 (Cliff):** Kevin Njie ist raus, Edison Möstl (FC Bayern München, Unterschrift am 13.12.2026) ist drin. Möstl steht nicht bei Transfermarkt; die Position (RB/RW) stammt aus dem Instagram-Beitrag der Agentur vom 18.11.2026, die Nationalität fehlt noch und wird weggelassen.
 - **Zu klären:** Eure Grafiken nennen „Khadim Diouf, Salford City", Transfermarkt „Khadim Diop, Charlotte 49ers" – übernommen ist Transfermarkt.
 - „Sabitzer" ist kein Spieler, sondern der Name eures Matchday-Templates.
 - Spieler ohne Foto bekommen eine typografische Karte (Positionskürzel und Name), die bewusst gestaltet ist und nicht nach Platzhalter aussieht.
@@ -90,8 +90,9 @@ Quelle: Transfermarkt-Profil der Agentur (`transfermarkt.de/cli11eleven-sport/be
 
 - **Hero:** bleibt unverändert (Lucoqui, Mutove, Mendes). Prince Owusu kommt als Aushängeschild in Section 1 „Was dich erwartet", anstelle des Schwarz-Weiß-Bilds von Mutove.
 - **About:** Zitat kürzer und in Wir-Form („Unser Ziel: …"); neuer Absatz zur familiären Arbeitsweise, Familien mit an Bord; Bild von der Unterschrift mit Familie.
-- **Kader:** Njie raus, Möstl rein. Freisteller oder Foto mit Hintergrund: beides ist in Ordnung.
-- **Offen:** Foto von Cliff beim Signing mit Prince Owusu, ein Owusu-Motiv aus dem Spiel gegen Messi und Fotos für Diop, Jibunor, Beciraj, Lopes und Aksoy liegen nicht im Photoshop-Ordner; Instagram zeigt ohne Anmeldung nur die letzten 12 Beiträge.
+- **Kader:** Njie raus, Möstl rein. Jede Karte zeigt ein Foto mit Hintergrund, keine Freisteller. Quelle ist `Photoshop/bearbeitete Bilder/IMAGE/`, nur wenn dort nichts liegt Instagram `cli11eleven`.
+- **Footer:** große Zeile „#Dreamcatcher" statt „Catch your dreams" (Cliffs Hashtag auf Instagram), zweifarbig.
+- **Offen:** Foto von Cliff beim Signing mit Prince Owusu und ein Owusu-Motiv aus dem Spiel gegen Messi liegen weder im Photoshop-Ordner noch in den öffentlich sichtbaren Instagram-Beiträgen. Die Fotos für Jibunor und Lopes hat der Auftraggeber am 26.12.2026 geliefert.
 
 ## Bildmaterial
 

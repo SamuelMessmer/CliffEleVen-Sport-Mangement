@@ -18,7 +18,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
 // Three looks: cut-out player, full photo, or typographic (no photo yet).
 const kind = (p: Player) => (!p.image ? "card--type" : p.image.cutout ? "card--cutout" : "card--photo");
 
-function CardFace({ player, index, positions, eager }: { player: Player; index: number; positions: Dict["positions"]; eager?: boolean }) {
+function CardFace({ player, index, positions, sheet }: { player: Player; index: number; positions: Dict["positions"]; sheet?: boolean }) {
   const pos = player.position ? positions[player.position] : null;
   return (
     <>
@@ -30,8 +30,8 @@ function CardFace({ player, index, positions, eager }: { player: Player; index: 
           alt=""
           width={player.image.width}
           height={player.image.height}
-          sizes="(max-width: 767px) 46vw, (max-width: 1023px) 31vw, 300px"
-          loading={eager ? "eager" : "lazy"}
+          sizes={sheet ? "(max-width: 767px) 62vw, 380px" : "(max-width: 767px) 46vw, (max-width: 1023px) 31vw, 300px"}
+          loading={sheet ? "eager" : "lazy"}
           style={player.image.focus ? { objectPosition: player.image.focus } : undefined}
         />
       ) : null}
@@ -151,7 +151,7 @@ export default function Squad({ lang, t, positions, players }: Props) {
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
             </button>
             <div className={`card card--static ${kind(player)}`} key={player.slug}>
-              <CardFace player={player} index={active} positions={positions} eager />
+              <CardFace player={player} index={active} positions={positions} sheet />
             </div>
             <div className="sheet__body">
               <p className="label">

@@ -7,7 +7,7 @@ export default function Footer({ lang, t, home }: { lang: Locale; t: Dict["foote
     <footer className="site-footer">
       <div className="wrap">
         <p className="site-footer__big" aria-hidden="true">
-          {t.big[0]} <span>{t.big[1]}</span>
+          {t.big[0]}<span>{t.big[1]}</span>
         </p>
         <div className="site-footer__row label">
           <Link className="logo" href={localePath(lang, "/")} aria-label={home}>

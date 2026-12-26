@@ -143,7 +143,7 @@ Spur 420svh (mobil 340svh) mit Sticky-Bühne von 100lvh. Fortschritt `p` von 0 b
 - **Ablauf:** drei Schritte nebeneinander; eine Linie zeichnet sich mit dem Scroll von 1 nach 3.
 - **About:** großes Zitat, Porträt mit Schrägschnitt, schmaler Streifen mit Unterschrift-Fotos.
 - **Kontakt:** gleiche Felder, größere Schrift, Inputs mit Unterlinie, klarer Fokusrahmen.
-- **Footer:** „Catch your dreams" als Outline über die volle Breite, an die Breite angepasst (kein Abschneiden).
+- **Footer:** „#Dreamcatcher" über die volle Breite, „#Dream" als Outline, „catcher" gefüllt in der Akzentfarbe, an die Breite angepasst (kein Abschneiden).
 - **Menü mobil:** vollflächiges Overlay von rechts, nummerierte Punkte in Anton, darunter Sprach- und Theme-Umschalter.
 
 ## Technik

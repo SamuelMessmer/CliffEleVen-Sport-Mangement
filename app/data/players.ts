@@ -1,12 +1,14 @@
 // Squad data. Names, positions, clubs and nationalities follow the agency's
 // Transfermarkt profile (checked 24.12.2026); shirt numbers come from the
 // agency's own match graphics and are only set where they are unambiguous.
-// Edison Möstl is not on Transfermarkt yet: name and club come from the agency
-// (signing on 13.12.2026), position and nationality are still open.
+// Edison Möstl is not on Transfermarkt yet: name, club and position (RB/RW)
+// come from the agency's Instagram post of 18.11.2026; nationality is open.
 // Never add a value that is not backed by a source.
-// The order is a layout decision: cards with and without a photo alternate.
+// Every card shows a photo with its background (no cut-outs), taken from the
+// agency's own graphics or, where none exist, from its Instagram account.
+// The photos of Jibunor and Lopes were supplied by the client on 26.12.2026.
 
-export type PositionKey = "ST" | "LB" | "CB" | "DM" | "CM" | "AM" | "RM" | "MF";
+export type PositionKey = "ST" | "LB" | "RB" | "CB" | "DM" | "CM" | "AM" | "RM" | "MF";
 
 export type Player = {
   slug: string;
@@ -18,7 +20,7 @@ export type Player = {
   club: string | null;
   nation?: { de: string; en: string };
   number?: number;
-  /** cutout = transparent background; focus = object-position for photos. */
+  /** cutout = transparent background (no longer used for cards); focus = object-position. */
   image?: { src: string; width: number; height: number; cutout: boolean; focus?: string };
 };
 
@@ -41,7 +43,7 @@ export const players: Player[] = [
     club: "FC Energie Cottbus",
     nation: { de: "Angola / Deutschland", en: "Angola / Germany" },
     number: 24,
-    image: { src: "/images/players/anderson-lucoqui.webp", width: 960, height: 1280, cutout: true },
+    image: { src: "/images/players/anderson-lucoqui.webp", width: 735, height: 980, cutout: false },
   },
   {
     slug: "kevin-mutove",
@@ -50,7 +52,7 @@ export const players: Player[] = [
     position: "ST",
     club: "Borussia Dortmund II",
     nation: { de: "Deutschland", en: "Germany" },
-    image: { src: "/images/players/kevin-mutove.webp", width: 1080, height: 1440, cutout: true },
+    image: { src: "/images/players/kevin-mutove.webp", width: 675, height: 900, cutout: false },
   },
   {
     slug: "khadim-diop",
@@ -59,6 +61,7 @@ export const players: Player[] = [
     position: "AM",
     club: "Charlotte 49ers",
     nation: { de: "Spanien", en: "Spain" },
+    image: { src: "/images/players/khadim-diop.webp", width: 570, height: 760, cutout: false },
   },
   {
     slug: "djayson-mendes",
@@ -68,7 +71,7 @@ export const players: Player[] = [
     club: "SV Waldhof Mannheim",
     nation: { de: "Portugal / Angola", en: "Portugal / Angola" },
     number: 35,
-    image: { src: "/images/players/djayson-mendes.webp", width: 1080, height: 1440, cutout: true },
+    image: { src: "/images/players/djayson-mendes.webp", width: 825, height: 1100, cutout: false },
   },
   {
     slug: "filip-ilic",
@@ -87,6 +90,7 @@ export const players: Player[] = [
     position: "MF",
     club: "Borussia Dortmund U17",
     nation: { de: "Nigeria", en: "Nigeria" },
+    image: { src: "/images/players/chinedu-jibunor.webp", width: 720, height: 960, cutout: false },
   },
   {
     slug: "jason-osei-tutu",
@@ -113,6 +117,7 @@ export const players: Player[] = [
     position: "CB",
     club: "FC Zürich U19",
     nation: { de: "Schweiz", en: "Switzerland" },
+    image: { src: "/images/players/lorik-beciraj.webp", width: 502, height: 669, cutout: false },
   },
   {
     slug: "daniel-zormeier",
@@ -140,6 +145,7 @@ export const players: Player[] = [
     position: "RM",
     club: "SSV Jahn Regensburg U19",
     nation: { de: "Deutschland / Angola", en: "Germany / Angola" },
+    image: { src: "/images/players/sidney-jose-lopes.webp", width: 525, height: 700, cutout: false },
   },
   {
     slug: "terry-asare",
@@ -157,13 +163,15 @@ export const players: Player[] = [
     position: "MF",
     club: "SpVgg Bayreuth U19",
     nation: { de: "Deutschland / Türkei", en: "Germany / Türkiye" },
+    image: { src: "/images/players/goerkem-aksoy.webp", width: 600, height: 800, cutout: false },
   },
   {
     slug: "edison-moestl",
     first: "Edison",
     last: "Möstl",
+    position: "RB",
     club: "FC Bayern München",
-    image: { src: "/images/players/edison-moestl.webp", width: 720, height: 960, cutout: false },
+    image: { src: "/images/players/edison-moestl.webp", width: 570, height: 760, cutout: false },
   },
 ];
 
