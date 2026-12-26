@@ -16,15 +16,15 @@ Bilder als `.webp` nach `public/images/` legen; die kleineren Größen entstehen
 
 ## Online stellen
 
-Alle Konten gehören dem Betreiber der Seite, nicht dem Entwickler (siehe „Übergeben").
+Domain, Cloudflare und Resend laufen auf den Betreiber der Seite, das GitHub-Repository auf den Entwickler (siehe „Zuständigkeiten").
 
-1. **Cloudflare:** Konto anlegen, Domain hinzufügen und beim Domain-Anbieter die Nameserver auf Cloudflare umstellen. Vorher prüfen, dass alle DNS-Einträge übernommen sind, vor allem die für E-Mail (MX, SPF, DKIM).
+1. **Cloudflare:** Konto des Betreibers anlegen und die Domain dort unter Domain Registration registrieren. Damit sind Nameserver und DNS schon richtig eingestellt. (Liegt die Domain woanders: in Cloudflare hinzufügen, DNS-Einträge samt E-Mail prüfen, dann die Nameserver umstellen.)
 2. **Turnstile** (Spam-Schutz): im Cloudflare-Dashboard ein Widget für die Domain anlegen. Sitekey in `.env.production` eintragen, dort auch die Live-Adresse.
 3. **Resend** (Mailversand): Domain bestätigen und einen neuen API-Key nur mit Senderechten anlegen. In `wrangler.jsonc` `MAIL_FROM` auf eine Adresse dieser Domain setzen und `MAIL_TO` auf das Postfach, das die Anfragen bekommt.
-4. **Verbinden:** Cloudflare → Workers & Pages → Repository importieren. Name `cliffeleven`, Branch `main`, Build `npm run build`, Deploy `npx wrangler deploy`. Ab dann geht jeder Push auf `main` live.
+4. **Verbinden:** Cloudflare → Workers & Pages → Repository importieren. Der Entwickler meldet sich dafür einmal bei GitHub an und gibt nur dieses eine Repository frei. Name `cliffeleven`, Branch `main`, Build `npm run build`, Deploy `npx wrangler deploy`. Ab dann geht jeder Push auf `main` live.
 5. **Geheime Werte:** im Worker unter Settings → Variables and Secrets als *Secret* eintragen: `RESEND_API_KEY` und `TURNSTILE_SECRET_KEY`. Niemals ins Git.
 6. **Domain:** im Worker unter Settings → Domains & Routes die Domain als *Custom Domain* hinzufügen. Das SSL-Zertifikat stellt Cloudflare aus.
-7. Formular einmal echt testen, danach den alten Server abschalten und in GitHub das Secret `SSH_PRIVATE_KEY` löschen.
+7. Formular einmal echt testen und in GitHub das alte Secret `SSH_PRIVATE_KEY` löschen.
 
 ## Pflegen
 
@@ -32,11 +32,13 @@ Die ausgelieferten Dateien brauchen keine Updates. Vor inhaltlichen Änderungen 
 
 Angreifbar sind vor allem die Konten: 2FA bei GitHub, Cloudflare, Resend und dem Domain-Anbieter einschalten.
 
-## Übergeben
+## Zuständigkeiten
 
-Der Betreiber ist Inhaber von Domain, Cloudflare, Resend und GitHub-Repository und zahlt sie selbst. Wer die Seite pflegt, wird nur als Mitglied eingeladen. Zum Ausstieg:
+| | Inhaber |
+|---|---|
+| Domain, Cloudflare, Resend, Postfach für Anfragen | Betreiber |
+| GitHub-Repository | Entwickler |
 
-1. GitHub-Repository an den Betreiber übertragen, in Cloudflare die Verbindung zum Repository prüfen.
-2. `MAIL_TO` in `wrangler.jsonc` auf das Postfach des Betreibers stellen.
-3. API-Key bei Resend und Secret bei Turnstile neu erzeugen und im Worker austauschen.
-4. Den eigenen Zugang in Cloudflare, Resend und GitHub entfernen.
+Die Seite läuft auch dann weiter, wenn die Verbindung zum Repository getrennt wird; nur neue Änderungen gehen dann nicht mehr online. Damit der Betreiber nicht vom Entwickler abhängt, bekommt er eine Kopie des Codes (ZIP oder Lesezugriff).
+
+Wenn der Entwickler aussteigt: seinen Zugang in Cloudflare und Resend entfernen, dann den API-Key bei Resend und das Secret bei Turnstile neu erzeugen und im Worker austauschen.
