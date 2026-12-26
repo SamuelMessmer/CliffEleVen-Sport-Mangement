@@ -73,8 +73,7 @@ export function Services({ t }: { t: Dict["services"] }) {
               <Image src="/images/moments/moment-owusu.webp" alt={t.imageAlt} width={1080} height={1350} sizes="(max-width: 1023px) 100vw, 40vw" />
             </div>
             <figcaption className="label">
-              <b>{t.badgeLabel}</b>
-              {t.badge}
+              <b>{t.badgeLabel}</b> {t.badge}
             </figcaption>
           </figure>
           <ol className="offer__list">
@@ -135,9 +134,9 @@ export function About({ t, signings }: { t: Dict["about"]; signings: { src: stri
             <p className="label about__sign" data-reveal="">{t.sign}</p>
           </div>
           <div className="about__media">
-            {signings.slice(0, 2).map((img, i) => (
+            {signings.slice(0, 3).map((img, i) => (
               <div className={`about__frame about__frame--${i + 1}`} data-reveal="slash" key={img.src}>
-                <Image src={img.src} alt={i === 0 ? t.signingAlt : ""} width={img.width} height={img.height} sizes="(max-width: 1023px) 60vw, 28vw" />
+                <Image src={img.src} alt={t.signingAlts[i] ?? ""} width={img.width} height={img.height} sizes="(max-width: 1023px) 60vw, 28vw" />
               </div>
             ))}
           </div>

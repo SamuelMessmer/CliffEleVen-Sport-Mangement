@@ -237,3 +237,7 @@ html[data-motion="on"] .hero__sticky { position: sticky; top: 0; height: 100lvh;
   .stats__item:not(:first-child) { padding-right: 16px; }
   .stats__item + .stats__item { border-top: 0; border-left: 1px solid var(--line); padding-left: clamp(20px, 3vw, 48px); }
 }
+/* Tablet: three columns are too narrow for number and label side by side. */
+@media (min-width: 768px) and (max-width: 1099px) {
+  .stats__item { grid-template-columns: minmax(0, 1fr); gap: 10px; align-items: start; }
+}

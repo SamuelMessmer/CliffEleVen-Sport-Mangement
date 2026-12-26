@@ -92,7 +92,11 @@ Quelle: Transfermarkt-Profil der Agentur (`transfermarkt.de/cli11eleven-sport/be
 - **About:** Zitat kürzer und in Wir-Form („Unser Ziel: …"); neuer Absatz zur familiären Arbeitsweise, Familien mit an Bord; Bild von der Unterschrift mit Familie.
 - **Kader:** Njie raus, Möstl rein. Jede Karte zeigt ein Foto mit Hintergrund, keine Freisteller. Quelle ist `Photoshop/bearbeitete Bilder/IMAGE/`, nur wenn dort nichts liegt Instagram `cli11eleven`.
 - **Footer:** große Zeile „#Dreamcatcher" statt „Catch your dreams" (Cliffs Hashtag auf Instagram), zweifarbig.
-- **Offen:** Foto von Cliff beim Signing mit Prince Owusu und ein Owusu-Motiv aus dem Spiel gegen Messi liegen weder im Photoshop-Ordner noch in den öffentlich sichtbaren Instagram-Beiträgen. Die Fotos für Jibunor und Lopes hat der Auftraggeber am 26.12.2026 geliefert.
+- **Zahlen und Reichweite (zweite Runde, 26.12.2026):** mehr als 10 Jahre Erfahrung statt 5; die Agentur arbeitet nicht nur in Europa (Owusu spielt in der MLS), deshalb „Europa & MLS" bzw. „Europa und Nordamerika" statt „ganz Europa"; statt „12+ Top-Athleten" die echte Kadergröße, die aus `players.ts` kommt (Platzhalter `{count}` in den Wörterbüchern).
+- **Texte (zweite Runde):** „bahnbrechende Chancen" in Section 1; „Fokus: Deine Entwicklung"; neue Kader-Einleitung (Überblick über alle Spieler, kein „Alltag"); About-Text bescheidener und direkter. Der About-Text ist ein Vorschlag und wartet auf Cliffs Freigabe.
+- **Kader (zweite Runde):** keine laufenden Nummern auf den Karten und kein Zähler im Detailblatt; kein Spieler soll wie höher gereiht wirken.
+- **About-Bilder (zweite Runde):** drittes Bild mit Cliff und Prince Owusu (Trikotübergabe CF Montréal), vom Auftraggeber geliefert.
+- **Offen:** Ein Owusu-Motiv aus dem Spiel gegen Messi liegt weder im Photoshop-Ordner noch in den öffentlich sichtbaren Instagram-Beiträgen. Die Fotos für Jibunor und Lopes hat der Auftraggeber am 26.12.2026 geliefert.
 
 ## Bildmaterial
 
@@ -109,7 +113,7 @@ Quelle: Transfermarkt-Profil der Agentur (`transfermarkt.de/cli11eleven-sport/be
 Maßgeblich ist die Fassung dieses Branches (vollständig in `app/page.tsx`, `app/components/Header.tsx`, `app/components/Footer.tsx`, `app/lib/site.js`). Sie unterscheidet sich deutlich von der Live-Seite auf `main`: dort kürzere Texte, gemischte Sie/du-Anrede, kein Ablauf, kein Laufband, Kontakt als Modal.
 
 Offene Textstellen, die das Redesign berührt:
-- „12+ Top-Athleten" und „Mehr als 12 Top-Athleten" bei 16 Spielern im Kader.
+- „12+ Top-Athleten" und „Mehr als 12 Top-Athleten" bei 16 Spielern im Kader. (Erledigt am 26.12.2026: echte Kadergröße.)
 - „5 Jahre Erfahrung" gegenüber „Since 2016" auf Instagram.
 - Kader-Lede „Ein paar Eindrücke aus ihrem Alltag" passt nicht mehr, wenn der ganze Kader gezeigt wird.
 - Markenname uneinheitlich: CliffEleVen (Website), Cli11Eleven Sports (Ordner), Cliffeleven Sport Management (Instagram), CXI (Logo).

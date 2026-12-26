@@ -1,13 +1,14 @@
 // German dictionary. This is the source of truth for all visible copy.
-// The texts are taken word for word from the previous site.
+// The texts started as the previous site's copy and were revised with the
+// client. "{count}" is replaced with the number of players in players.ts.
 
 export const de = {
   meta: {
     title: "CliffEleVen – Sportmanagement für Fußballer",
     description:
-      "CliffEleVen begleitet Fußballtalente in ganz Europa: Karriereplanung, Vertragsverhandlungen, Coaching und ein starkes Netzwerk.",
+      "CliffEleVen begleitet Fußballtalente in Europa und Nordamerika: Karriereplanung, Vertragsverhandlungen, Coaching und ein starkes Netzwerk.",
     ogTitle: "CliffEleVen – Catch your dreams",
-    ogDescription: "Sportmanagement für Fußballer in ganz Europa.",
+    ogDescription: "Sportmanagement für Fußballer in Europa und Nordamerika.",
   },
   nav: {
     home: "CliffEleVen – zur Startseite",
@@ -28,7 +29,7 @@ export const de = {
     dark: "Dunkel",
   },
   hero: {
-    eyebrow: "Sportmanagement · Fußball · Europaweit",
+    eyebrow: "Sportmanagement · Fußball · Europa & MLS",
     words: ["Catch", "Your", "Dreams."],
     lead: "Für alle, die hoch hinaus wollen.",
     copy: "Wir begleiten junge Fußballtalente auf dem Weg nach oben, mit Netzwerk, einem klaren Plan und jemandem an der Seite, der für sie verhandelt.",
@@ -36,9 +37,9 @@ export const de = {
     ctaSquad: "Zum Kader",
     scroll: "Scrollen",
     stats: [
-      { num: "12", sup: "+", label: ["Top-Athleten", "in unserem Netzwerk"] },
-      { num: "5", sup: "", label: ["Jahre Erfahrung", "als Spielerberater"] },
-      { num: "EU", sup: "", label: ["Im Einsatz für unsere", "Spieler in ganz Europa"] },
+      { num: "{count}", sup: "", label: ["Spieler", "in unserem Netzwerk"] },
+      { num: "10", sup: "+", label: ["Jahre Erfahrung", "im Fußballgeschäft"] },
+      { num: "2", sup: "", label: ["Kontinente: Europa", "und Nordamerika"] },
     ],
   },
   marquee: [
@@ -51,10 +52,10 @@ export const de = {
   ],
   services: {
     eyebrow: "Was dich erwartet",
-    title: "Mehr als 12 Top\u2011Athleten.",
+    title: "{count} Spieler vertrauen uns.",
     titleEm: "Werde einer davon.",
-    lede: "Werde Teil unseres Netzwerks und mach dich bereit für Chancen, die du allein kaum bekommst. Das bekommst du bei CliffEleVen:",
-    badgeLabel: "Fokus",
+    lede: "Werde Teil unseres Netzwerks und mach dich bereit für bahnbrechende Chancen. Das bekommst du bei CliffEleVen:",
+    badgeLabel: "Fokus:",
     badge: "Deine Entwicklung",
     imageAlt: "Prince Owusu im Trikot von CF Montréal während eines Spiels",
     items: [
@@ -80,7 +81,7 @@ export const de = {
     eyebrow: "Unser Kader",
     title: "Auf dem Platz",
     titleEm: "zu Hause.",
-    lede: "Unsere Spieler stehen jedes Wochenende auf dem Rasen und geben dort alles. Ein paar Eindrücke aus ihrem Alltag.",
+    lede: "{count} Spieler, {count} Wege nach oben. Vom Nachwuchsleistungszentrum bis in die MLS: Das sind die Jungs, für die wir jeden Tag arbeiten.",
     listLabel: "Alle Spieler im Kader",
     open: "Details zu",
     close: "Schließen",
@@ -90,7 +91,6 @@ export const de = {
     position: "Position",
     number: "Rückennummer",
     nation: "Nationalität",
-    of: "von",
     retired: "Karriereende",
   },
   steps: {
@@ -117,21 +117,25 @@ export const de = {
     eyebrow: "About me",
     title: "Hi, ich bin",
     titleEm: "Cliff.",
-    lead: "Seit fünf Jahren lebe ich meinen Traum als selbstständiger Spielerberater.",
-    p1: "Mein Job führt mich quer durch Europa, zu Vereinen, Trainern und Spielen, immer auf der Suche nach der besten Chance für meine Spieler.",
-    p2: "Ob der nächste Karriereschritt, eine Vertragsverhandlung oder die gezielte Weiterentwicklung: Ich bin für meine Spieler da, wenn es darauf ankommt, und setze alles daran, dass sie ihr volles Potenzial ausschöpfen.",
-    p3: "CliffEleVen habe ich bewusst familiär aufgebaut, und genau so gehen wir mit unseren Jungs um: nah dran und ehrlich. Auch die Familien holen wir von Anfang an mit an Bord. Der Weg nach oben gelingt am besten gemeinsam, und eine gute Zeit soll er auch sein.",
+    lead: "Seit über zehn Jahren bin ich im Fußball unterwegs. Im Mittelpunkt stehen dabei die Jungs.",
+    p1: "Ich bin viel auf Achse: bei Spielen, bei Trainern und bei Vereinen, in Europa und bis nach Montréal. Wie es einem Spieler wirklich geht, erfährst du am Platz und selten am Telefon.",
+    p2: "Ob Vertrag, Vereinswechsel oder eine schwere Phase: Ich bin da, wenn es darauf ankommt. Und ich sage ehrlich, was ich denke, auch wenn es mal unbequem ist.",
+    p3: "CliffEleVen ist für mich Familie. So gehen wir mit den Jungs um, und deshalb sitzen die Eltern von Anfang an mit am Tisch. Der Weg nach oben ist lang. Er soll auch eine gute Zeit sein.",
     quote: "„Unser Ziel: Jeder Spieler erreicht seine Ziele. Sportlich und persönlich.“",
     sign: "Cliff Asare · Gründer von CliffEleVen",
     portraitAlt: "Cliff mit einem seiner Spieler in der Innenstadt",
-    signingAlt: "Cliff Asare mit einem Spieler und dessen Familie bei der Vertragsunterschrift",
+    signingAlts: [
+      "Cliff Asare mit einem Spieler und dessen Familie bei der Vertragsunterschrift",
+      "Cliff Asare und Jason Osei-Tutu mit dem Trikot der SpVgg Greuther Fürth",
+      "Cliff Asare und Prince Owusu mit Owusus Trikot von CF Montréal",
+    ],
   },
   contact: {
     eyebrow: "Kontakt",
     title: "Dein nächster Schritt",
     titleEm: "beginnt hier.",
     lede: "Erzähl uns kurz, wer du bist und wo du hinwillst. Wir melden uns persönlich bei dir.",
-    points: ["Unverbindlich und vertraulich", "Persönliche Antwort", "Für Spieler aus ganz Europa"],
+    points: ["Unverbindlich und vertraulich", "Persönliche Antwort", "Für Spieler in Europa und darüber hinaus"],
     firstname: "Vorname",
     firstnamePh: "Dein Vorname",
     lastname: "Nachname",
