@@ -15,8 +15,8 @@
   "ratelimits": [{ "name": "CONTACT_LIMIT", "namespace_id": "1101", "simple": { "limit": 5, "period": 60 } }],
   // Secrets are not listed here: RESEND_API_KEY and TURNSTILE_SECRET_KEY.
   "vars": {
-    "MAIL_FROM": "onboarding@resend.dev",
-    "MAIL_TO": "samuel.messmer@web.de"
+    "MAIL_FROM": "CliffEleVen <info@cliffeleven.com>",
+    "MAIL_TO": "info@cliffeleven.com"
   },
   "observability": { "enabled": true }
 }
