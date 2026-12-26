@@ -91,7 +91,8 @@ Quelle: Transfermarkt-Profil der Agentur (`transfermarkt.de/cli11eleven-sport/be
 - **Hero:** bleibt unverändert (Lucoqui, Mutove, Mendes). Prince Owusu kommt als Aushängeschild in Section 1 „Was dich erwartet", anstelle des Schwarz-Weiß-Bilds von Mutove.
 - **About:** Zitat kürzer und in Wir-Form („Unser Ziel: …"); neuer Absatz zur familiären Arbeitsweise, Familien mit an Bord; Bild von der Unterschrift mit Familie.
 - **Kader:** Njie raus, Möstl rein. Jede Karte zeigt ein Foto mit Hintergrund, keine Freisteller. Quelle ist `Photoshop/bearbeitete Bilder/IMAGE/`, nur wenn dort nichts liegt Instagram `cli11eleven`.
-- **Offen:** Foto von Cliff beim Signing mit Prince Owusu, ein Owusu-Motiv aus dem Spiel gegen Messi und Fotos für Jibunor und Lopes liegen weder im Photoshop-Ordner noch in den öffentlich sichtbaren Instagram-Beiträgen.
+- **Footer:** große Zeile „#Dreamcatcher" statt „Catch your dreams" (Cliffs Hashtag auf Instagram), zweifarbig.
+- **Offen:** Foto von Cliff beim Signing mit Prince Owusu und ein Owusu-Motiv aus dem Spiel gegen Messi liegen weder im Photoshop-Ordner noch in den öffentlich sichtbaren Instagram-Beiträgen. Die Fotos für Jibunor und Lopes hat der Auftraggeber am 26.12.2026 geliefert.
 
 ## Bildmaterial
 

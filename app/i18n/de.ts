@@ -153,7 +153,7 @@ export const de = {
     legalLink: "Datenschutzerklärung",
   },
   footer: {
-    big: ["Catch your", "dreams"],
+    big: ["#Dream", "catcher"],
     legalNav: "Rechtliches",
     contact: "Kontakt",
     imprint: "Impressum",

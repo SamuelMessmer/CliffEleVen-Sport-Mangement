@@ -154,7 +154,7 @@ export const en: Dict = {
     legalLink: "privacy policy",
   },
   footer: {
-    big: ["Catch your", "dreams"],
+    big: ["#Dream", "catcher"],
     legalNav: "Legal",
     contact: "Contact",
     imprint: "Legal notice",

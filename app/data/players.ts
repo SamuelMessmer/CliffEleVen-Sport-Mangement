@@ -6,6 +6,7 @@
 // Never add a value that is not backed by a source.
 // Every card shows a photo with its background (no cut-outs), taken from the
 // agency's own graphics or, where none exist, from its Instagram account.
+// The photos of Jibunor and Lopes were supplied by the client on 26.12.2026.
 
 export type PositionKey = "ST" | "LB" | "RB" | "CB" | "DM" | "CM" | "AM" | "RM" | "MF";
 
@@ -89,6 +90,7 @@ export const players: Player[] = [
     position: "MF",
     club: "Borussia Dortmund U17",
     nation: { de: "Nigeria", en: "Nigeria" },
+    image: { src: "/images/players/chinedu-jibunor.webp", width: 720, height: 960, cutout: false },
   },
   {
     slug: "jason-osei-tutu",
@@ -143,6 +145,7 @@ export const players: Player[] = [
     position: "RM",
     club: "SSV Jahn Regensburg U19",
     nation: { de: "Deutschland / Angola", en: "Germany / Angola" },
+    image: { src: "/images/players/sidney-jose-lopes.webp", width: 525, height: 700, cutout: false },
   },
   {
     slug: "terry-asare",
