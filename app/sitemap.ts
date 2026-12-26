@@ -8,6 +8,9 @@ const pages = ["/", "/impressum", "/datenschutz"] as const;
 
 const absolute = (path: string) => `${siteUrl}${path}`;
 
+// Written once at build time; the site is a static export.
+export const dynamic = "force-static";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   return pages.flatMap((page) => {
     const languages = Object.fromEntries(locales.map((l) => [l, absolute(localePath(l, page))]));

@@ -82,6 +82,7 @@
 .field input::placeholder, .field textarea::placeholder { color: var(--text-mute); opacity: 0.75; }
 .field input:focus-visible, .field textarea:focus-visible { outline: none; border-bottom-color: var(--accent-text); box-shadow: 0 2px 0 0 var(--accent-text); }
 .form .btn { justify-self: start; }
+.form__check:empty { display: none; }
 .form__status { min-height: 1.6em; font-weight: 600; }
 .form__status[data-state="ok"] { color: var(--ok); }
 .form__status[data-state="error"] { color: var(--err); }

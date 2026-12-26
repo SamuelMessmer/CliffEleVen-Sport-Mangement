@@ -11,7 +11,7 @@ Referenz: https://www.roof.football/ – Prinzipien übernehmen, nichts kopieren
 ## Was bleibt
 
 - **URLs:** `/`, `/impressum`, `/datenschutz` und die Anker `#leistungen`, `#kader`, `#ablauf`, `#about`, `#kontakt`.
-- **Funktionen:** Kontaktformular mit den Feldern `firstname`, `lastname`, `email`, `telephoneNumber`, `message`; Ablauf erst `POST /api/emails/toadmin`, bei Erfolg `POST /api/emails`; zod-Schema in `app/api/emails/schema.ts`; Mail-Templates in `emails/`.
+- **Funktionen:** Kontaktformular mit den Feldern `firstname`, `lastname`, `email`, `telephoneNumber`, `message`; Ablauf über `POST /api/contact` (`worker/index.ts`): erst Mail ans Team, bei Erfolg Bestätigung an den Absender.
 - **Inhalte:** alle Texte der Startseite in der Fassung dieses Branches (du-Form), siehe „Texte" unten. Reihenfolge der Sektionen: Hero, Laufband, Leistungen, Kader, Ablauf, About, Kontakt, Footer.
 - **Technik:** Next.js 15 (App Router), React 18, TypeScript, Deployment per GitHub Action bei Push auf `main`.
 
@@ -119,7 +119,7 @@ Nicht Teil des Redesigns, aber vor einem Launch relevant:
 - Impressum und Datenschutz bestehen aus Platzhaltern (`[Adresse …]`, `[Telefonnummer]`, `[Datum einfügen]`).
 - Mail-Absender ist die Resend-Testadresse `onboarding@resend.dev`; die Bestätigungsmail an Besucher wird damit vermutlich nicht zugestellt (nicht getestet).
 - Admin-Mails gehen an eine fest eingetragene Privatadresse statt an Cliff.
-- `/api/emails` verschickt ohne Rate-Limit an jede Adresse (Spam-Risiko).
+- Formular: Spam-Schutz über Turnstile und Limit pro Besucher, seit dem Umbau auf Cloudflare.
 - Kein `metadataBase`, keine Sitemap, kein `robots.txt`; die Live-Domain steht nirgends im Code.
 
 ## Vorher-Stand

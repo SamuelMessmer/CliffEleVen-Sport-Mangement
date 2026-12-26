@@ -4,26 +4,31 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
-    "start": "next start -p 3000",
-    "lint": "next lint",
-    "email": "email dev"
+    "build": "node scripts/images.mjs && next build && node --env-file-if-exists=.env.production scripts/finish-export.mjs",
+    "preview": "wrangler dev",
+    "deploy": "npm run build && wrangler deploy",
+    "test": "node --test worker/worker.test.ts",
+    "lint": "next lint"
   },
   "dependencies": {
-    "@react-email/components": "0.0.28",
-    "next": "15.0.2",
+    "next": "15.5.31",
     "react": "18.3.1",
-    "react-dom": "18.3.1",
-    "resend": "^4.0.1-alpha.0",
-    "zod": "^3.23.8"
+    "react-dom": "18.3.1"
   },
   "devDependencies": {
     "@types/node": "^20",
     "@types/react": "^18",
     "@types/react-dom": "^18",
     "eslint": "^8",
-    "eslint-config-next": "15.0.2",
-    "react-email": "3.0.2",
-    "typescript": "^5"
+    "eslint-config-next": "15.5.31",
+    "sharp": "^0.35.6",
+    "typescript": "^5",
+    "wrangler": "^4.177.0"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "overrides": {
+    "postcss": "^8.5.23"
   }
 }

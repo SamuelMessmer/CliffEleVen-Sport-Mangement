@@ -1,0 +1,4 @@
+# Für `npm run preview`: nach .dev.vars kopieren. Mit diesen Werten wird keine
+# echte Mail verschickt, das Formular meldet deshalb einen Fehler.
+RESEND_API_KEY=test
+TURNSTILE_SECRET_KEY=1x0000000000000000000000000000000AA

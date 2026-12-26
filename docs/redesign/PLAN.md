@@ -77,4 +77,12 @@ Nach jeder Aufgabe:
 
 ## Nicht im Umfang
 
-Wird nur auf Zuruf erledigt: echte Inhalte für Impressum und Datenschutz, eigener Mail-Absender bei Resend, Empfängeradresse für Anfragen, Spam-Schutz für das Formular, Umbau des Deployments. Details in BRIEF.md unter „Bekannte Baustellen".
+Wird nur auf Zuruf erledigt: echte Inhalte für Impressum und Datenschutz, eigener Mail-Absender bei Resend, Empfängeradresse für Anfragen. Details in BRIEF.md unter „Bekannte Baustellen".
+
+## Phase 5 – Hosting (26.12.2026)
+
+| # | Aufgabe | Status | Abnahme |
+|---|---|---|---|
+| 5.1 | Statischer Export für Cloudflare Workers, Next.js 15.5.31, altes VPS-Deployment entfernt | fertig – Branch `deploy/cloudflare-static`; URLs unverändert, `npm audit` ohne Befund | Alle Seiten 200, unbekannte Adressen 404 in der richtigen Sprache |
+| 5.2 | Kontaktformular als Worker ohne Fremdpakete, Turnstile, Rate-Limit | fertig – `npm test` grün, lokal ohne Versand geprüft | Mailtexte wortgleich; kein Versand ohne bestandene Prüfung |
+| 5.3 | Konten anlegen, Domain umziehen, live schalten | offen – Schritte in README.md, Konten auf den Betreiber | Echte Testanfrage kommt an |

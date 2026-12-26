@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type FormEvent } from "react";
 import { localePath, type Dict, type Locale } from "../../i18n";
+import { getToken, loadTurnstile } from "../../lib/turnstile";
 
 type Status = { state: "idle" | "pending" | "ok" | "error"; text: string };
 
@@ -14,10 +15,11 @@ const Check = () => (
 
 export default function Contact({ lang, t }: { lang: Locale; t: Dict["contact"] }) {
   const [status, setStatus] = useState<Status>({ state: "idle", text: "" });
+  const checkRef = useRef<HTMLDivElement>(null);
   const pending = status.state === "pending";
 
-  // Same flow as before: the notification to the team has to succeed, the
-  // confirmation to the sender is best effort. Fields are unchanged; the page language is sent along.
+  // One request to worker/index.ts, which mails the team and then confirms to
+  // the sender. The page language is sent along.
   const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const form = e.currentTarget;
@@ -29,17 +31,18 @@ export default function Contact({ lang, t }: { lang: Locale; t: Dict["contact"] 
       email: value("email"),
       telephoneNumber: value("telephoneNumber"),
       message: value("message"),
-      // Tells the mail routes which language to answer in.
+      // Tells the worker which language to answer in.
       lang,
     };
-    const post = (url: string) =>
-      fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
-
     setStatus({ state: "pending", text: "" });
     try {
-      const adminRes = await post("/api/emails/toadmin");
-      if (!adminRes.ok) throw new Error("admin mail failed");
-      post("/api/emails").catch(() => {});
+      const token = await getToken(checkRef.current!, lang);
+      const res = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...payload, token }),
+      });
+      if (!res.ok) throw new Error("request failed");
       form.reset();
       setStatus({ state: "ok", text: t.ok.replace("{name}", payload.firstname) });
     } catch {
@@ -69,7 +72,7 @@ export default function Contact({ lang, t }: { lang: Locale; t: Dict["contact"] 
             </ul>
           </div>
 
-          <form className="form" onSubmit={onSubmit} data-reveal="">
+          <form className="form" onSubmit={onSubmit} onFocus={() => void loadTurnstile().catch(() => {})} data-reveal="">
             <div className="form__row">
               <div className="field">
                 <label className="label" htmlFor="firstname">{t.firstname}</label>
@@ -96,6 +99,7 @@ export default function Contact({ lang, t }: { lang: Locale; t: Dict["contact"] 
               <label className="label" htmlFor="message">{t.message}</label>
               <textarea id="message" name="message" placeholder={t.messagePh} maxLength={1000} rows={4} />
             </div>
+            <div className="form__check" ref={checkRef} />
             <button className="btn" type="submit" disabled={pending}>
               {pending ? t.sending : t.submit}
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

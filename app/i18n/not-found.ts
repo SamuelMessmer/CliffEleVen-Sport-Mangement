@@ -1,8 +1,8 @@
 // Copy and head of the 404 page, per language. Kept apart from de.ts / en.ts
-// because only app/[lang]/not-found.tsx and the catch-all route need it.
+// because only the 404 page needs it.
 
 import type { Metadata } from "next";
-import { defaultLocale, isLocale, type Locale } from "./index";
+import type { Locale } from "./index";
 
 export type NotFoundDict = {
   /** Browser tab title. */
@@ -38,15 +38,10 @@ export const notFoundDict: Record<Locale, NotFoundDict> = {
   },
 };
 
-/**
- * Head of the 404 page. Next builds it twice: for the HTML it asks
- * app/[lang]/not-found.tsx, for the document the browser then renders it asks
- * the catch-all page. Both use this, so the two can not drift apart.
- */
-export function notFoundMetadata(lang: string | undefined): Metadata {
-  const locale = lang && isLocale(lang) ? lang : defaultLocale;
+/** Head of the 404 page. */
+export function notFoundMetadata(lang: Locale): Metadata {
   return {
-    title: notFoundDict[locale].metaTitle,
+    title: notFoundDict[lang].metaTitle,
     robots: { index: false },
     // The layout's canonical and hreflang links point to the home page.
     alternates: {},
