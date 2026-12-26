@@ -100,8 +100,7 @@
 .card--photo .card__tint { background: linear-gradient(0deg, var(--bg) 6%, color-mix(in srgb, var(--bg) 70%, transparent) 30%, transparent 58%), linear-gradient(180deg, color-mix(in srgb, var(--bg) 60%, transparent), transparent 24%); }
 /* On a full photo the position code sits on top of the picture. */
 .card--photo .card__glyph { z-index: 1; opacity: 0.6; -webkit-text-stroke-color: var(--text); mix-blend-mode: overlay; }
-.card--photo .card__duo, .card--photo .card__tint, .card--photo .card__idx, .card--photo .card__info { z-index: 2; }
-.card__idx { position: absolute; left: 6cqw; top: 6cqw; color: var(--text); }
+.card--photo .card__duo, .card--photo .card__tint, .card--photo .card__info { z-index: 2; }
 .card__info { position: absolute; left: 6cqw; right: 12cqw; bottom: 6cqw; display: grid; gap: 3.5cqw; }
 .card__first { color: var(--accent-text); font-size: max(0.625rem, 3.6cqw); }
 .card__last { font-family: var(--display); font-size: 17cqw; line-height: 0.9; text-transform: uppercase; overflow-wrap: anywhere; }

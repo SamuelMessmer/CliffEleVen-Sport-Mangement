@@ -197,4 +197,5 @@ export const heroScenes: HeroScene[] = [
 export const signings = [
   { src: "/images/about/signing-family.webp", width: 1044, height: 1305 },
   { src: "/images/about/signing-3.webp", width: 880, height: 1100 },
+  { src: "/images/about/signing-owusu.webp", width: 840, height: 1050 },
 ];

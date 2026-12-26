@@ -13,12 +13,11 @@ type Props = {
   players: Player[];
 };
 
-const pad = (n: number) => String(n).padStart(2, "0");
 
 // Three looks: cut-out player, full photo, or typographic (no photo yet).
 const kind = (p: Player) => (!p.image ? "card--type" : p.image.cutout ? "card--cutout" : "card--photo");
 
-function CardFace({ player, index, positions, sheet }: { player: Player; index: number; positions: Dict["positions"]; sheet?: boolean }) {
+function CardFace({ player, positions, sheet }: { player: Player; positions: Dict["positions"]; sheet?: boolean }) {
   const pos = player.position ? positions[player.position] : null;
   return (
     <>
@@ -37,7 +36,6 @@ function CardFace({ player, index, positions, sheet }: { player: Player; index: 
       ) : null}
       <span className="card__duo" aria-hidden="true" />
       <span className="card__tint" aria-hidden="true" />
-      <span className="card__idx label" aria-hidden="true">{pad(index + 1)}</span>
       <span className="card__info">
         <span className="card__first label">{player.first}</span>
         <span className="card__last">{player.last}</span>
@@ -120,7 +118,7 @@ export default function Squad({ lang, t, positions, players }: Props) {
                 onPointerMove={onMove}
                 onPointerLeave={onLeave}
               >
-                <CardFace player={p} index={i} positions={positions} />
+                <CardFace player={p} positions={positions} />
               </button>
               <p className="deck__meta label">
                 {club(p)}
@@ -151,13 +149,9 @@ export default function Squad({ lang, t, positions, players }: Props) {
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
             </button>
             <div className={`card card--static ${kind(player)}`} key={player.slug}>
-              <CardFace player={player} index={active} positions={positions} sheet />
+              <CardFace player={player} positions={positions} sheet />
             </div>
             <div className="sheet__body">
-              <p className="label">
-                <b>{pad(active + 1)}</b>
-                {t.of} {pad(count)}
-              </p>
               <h3 className="display sheet__name" id="sheet-name">
                 <span>{player.first}</span> {player.last}
               </h3>
