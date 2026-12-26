@@ -57,7 +57,7 @@ export const en: Dict = {
     lede: "Join our network and get ready for opportunities you would hardly get on your own. This is what you get at CliffEleVen:",
     badgeLabel: "Focus",
     badge: "Your development",
-    imageAlt: "A player from the CliffEleVen network after a match",
+    imageAlt: "Prince Owusu in a CF Montréal shirt during a match",
     items: [
       {
         title: "Meetings with players",
@@ -164,6 +164,7 @@ export const en: Dict = {
   positions: {
     ST: { short: "ST", long: "Centre-forward" },
     LB: { short: "LB", long: "Left-back" },
+    RB: { short: "RB", long: "Right-back / right winger" },
     CB: { short: "CB", long: "Centre-back" },
     DM: { short: "DM", long: "Defensive midfield" },
     CM: { short: "CM", long: "Central midfield" },

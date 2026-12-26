@@ -57,10 +57,12 @@ Verteilt an Subagents. Jeder liest BRIEF.md und DESIGN.md. Nie zwei gleichzeitig
 
 | # | Aufgabe | Status | Abnahme |
 |---|---|---|---|
-| 4.1 | Section 1 „Was dich erwartet": Bild von Mutove gegen Prince Owusu tauschen | offen – Hero-Tausch war ein Missverständnis und ist zurückgenommen | Owusu steht in Section 1, Hero unverändert |
+| 4.1 | Section 1 „Was dich erwartet": Bild von Mutove gegen Prince Owusu tauschen | fertig – Spielszene aus `26.02.2026_Osei_1080x1920.jpg`, oberhalb des Wappenfelds beschnitten (1080×1350); Hero unverändert | Owusu steht in Section 1, Hero unverändert |
 | 4.2 | Kader: Njie raus, Möstl rein | fertig – Karte mit Foto von der Unterschrift; Position und Nationalität offen, deshalb ausgeblendet | 16 Karten, keine erfundenen Angaben |
 | 4.3 | About: kürzeres Zitat in Wir-Form, Absatz zur familiären Arbeitsweise, Bild der Unterschrift mit Familie | fertig – DE und EN; EN wartet auf Freigabe | Zitat deutlich kürzer; Text nennt Familien |
-| 4.4 | Fehlende Bilder: Cliff mit Owusu beim Signing, Owusu gegen Messi, Fotos für Diop, Jibunor, Beciraj, Lopes, Aksoy | offen – Dateien fehlen lokal, Instagram nur mit Anmeldung | Jede Karte hat ein Foto |
+| 4.4 | Kader: jede Karte als Foto mit Hintergrund, keine Freisteller | fertig bis auf Jibunor und Lopes – Lucoqui, Mutove, Mendes und Diop aus `Photoshop/bearbeitete Bilder/IMAGE/`; Möstl, Aksoy und Beciraj von Instagram `cli11eleven` (Beiträge vom 01.12., 01.12. und 29.10.2026). Für Jibunor gibt es kein Bild; für Lopes nur die Willkommensgrafik vom 11.11.2026, die als Karte durch die Art-Director-Prüfung fiel. Möstls Position (RB/RW) stammt aus dem Beitrag vom 18.11.2026 | 16 Karten, 14 mit Foto |
+| 4.6 | Fehlende Bilder: Cliff mit Owusu beim Signing, Owusu gegen Messi, Fotos für Jibunor und Lopes | offen – Dateien fehlen | Bilder liegen vor |
+| 4.7 | Abnahme 4.1 und 4.4 | fertig – 1 Art-Director-Runde: 2 wichtige Mängel behoben (Lopes-Grafik wieder entfernt, Diop aufgehellt und enger geschnitten), dazu Möstl und Aksoy enger geschnitten und größere Bildvariante im Detailblatt | Nichts Wichtiges offen |
 | 4.5 | Abnahme 4.2 und 4.3 | fertig – 1 Art-Director-Runde: 1 wichtiger Mangel (Umlautpunkte im Zitat berührten die Zeile darüber) behoben, dazu Abstand Vorname/Nachname auf den Karten und englischer Zitat-Umbruch; Build, Lint, Typen grün | Nichts Wichtiges offen |
 
 ## Abnahme allgemein

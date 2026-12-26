@@ -56,7 +56,7 @@ export const de = {
     lede: "Werde Teil unseres Netzwerks und mach dich bereit für Chancen, die du allein kaum bekommst. Das bekommst du bei CliffEleVen:",
     badgeLabel: "Fokus",
     badge: "Deine Entwicklung",
-    imageAlt: "Ein Spieler aus dem CliffEleVen-Netzwerk nach dem Spiel",
+    imageAlt: "Prince Owusu im Trikot von CF Montréal während eines Spiels",
     items: [
       {
         title: "Meetings mit Spielern",
@@ -163,6 +163,7 @@ export const de = {
   positions: {
     ST: { short: "ST", long: "Mittelstürmer" },
     LB: { short: "LV", long: "Linker Verteidiger" },
+    RB: { short: "RV", long: "Rechter Verteidiger / Rechtsaußen" },
     CB: { short: "IV", long: "Innenverteidiger" },
     DM: { short: "DM", long: "Defensives Mittelfeld" },
     CM: { short: "ZM", long: "Zentrales Mittelfeld" },
