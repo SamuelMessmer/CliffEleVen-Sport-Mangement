@@ -27,6 +27,7 @@ const de: Imprint = {
           {
             rows: [
               ["Name", provider.name],
+              ["Unternehmen", provider.business],
               ["Tätigkeit", "Berater im Bereich Sportmanagement"],
               ["Anschrift", provider.address],
             ],
@@ -110,6 +111,7 @@ const en: Imprint = {
           {
             rows: [
               ["Name", provider.name],
+              ["Business", provider.business],
               ["Occupation", "Consultant in sports management"],
               ["Address", provider.address],
             ],

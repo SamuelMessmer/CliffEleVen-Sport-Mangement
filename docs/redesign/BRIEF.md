@@ -117,7 +117,7 @@ Offene Textstellen, die das Redesign berührt:
 ## Bekannte Baustellen außerhalb des Designs
 
 Nicht Teil des Redesigns, aber vor einem Launch relevant:
-- Impressum und Datenschutz sind ausgefüllt (`app/i18n/provider.ts`); offen: Rechtsform, USt-IdNr. und rechtliche Prüfung.
+- Impressum und Datenschutz sind ausgefüllt (`app/i18n/provider.ts`); Einzelunternehmen ohne Registereintrag; offen: aktuelle Anschrift und rechtliche Prüfung.
 - Mail-Absender und Empfänger ist `info@cliffeleven.com`, die Domain ist bei Resend bestätigt.
 - Admin-Mails gehen an eine fest eingetragene Privatadresse statt an Cliff.
 - Formular: Spam-Schutz über Turnstile und Limit pro Besucher, seit dem Umbau auf Cloudflare.

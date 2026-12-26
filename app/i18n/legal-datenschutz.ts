@@ -37,6 +37,7 @@ const de: LegalEntry = {
           {
             rows: [
               ["Name", provider.name],
+              ["Unternehmen", provider.business],
               ["Anschrift", provider.address],
               ["Telefon", provider.phone],
               ["E-Mail", provider.email],
@@ -166,6 +167,7 @@ const en: LegalEntry = {
           {
             rows: [
               ["Name", provider.name],
+              ["Business", provider.business],
               ["Address", provider.address],
               ["Phone", provider.phone],
               ["Email", provider.email],
