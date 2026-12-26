@@ -131,6 +131,7 @@ export function About({ t, signings }: { t: Dict["about"]; signings: { src: stri
             <p className="about__lead" data-reveal="">{t.lead}</p>
             <p data-reveal="">{t.p1}</p>
             <p data-reveal="">{t.p2}</p>
+            <p data-reveal="">{t.p3}</p>
             <p className="label about__sign" data-reveal="">{t.sign}</p>
           </div>
           <div className="about__media">

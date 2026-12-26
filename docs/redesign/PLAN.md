@@ -53,6 +53,16 @@ Verteilt an Subagents. Jeder liest BRIEF.md und DESIGN.md. Nie zwei gleichzeitig
 | 3.5 | Mail-Templates zweisprachig | `emails/**`, `app/api/emails/**` | fertig – Bestätigung folgt der Formularsprache, Team-Mail deutsch mit Sprachhinweis; nur lokal gerendert, kein Versand | Sprache folgt dem Formular; Schema und Ablauf unverändert; kein echter Versand im Test |
 | 3.6 | Gesamtabnahme | – | fertig – Art-Director-Prüfung der Unterseiten: 1 wichtiger Mangel (Datenschutz-H1) behoben; Build, Lint, Typen grün | Alle Seiten durch die Art-Director-Prüfung; Build grün; Lint und Typen sauber |
 
+## Phase 4 – Feedback von Cliff (26.12.2026)
+
+| # | Aufgabe | Status | Abnahme |
+|---|---|---|---|
+| 4.1 | Section 1 „Was dich erwartet": Bild von Mutove gegen Prince Owusu tauschen | offen – Hero-Tausch war ein Missverständnis und ist zurückgenommen | Owusu steht in Section 1, Hero unverändert |
+| 4.2 | Kader: Njie raus, Möstl rein | fertig – Karte mit Foto von der Unterschrift; Position und Nationalität offen, deshalb ausgeblendet | 16 Karten, keine erfundenen Angaben |
+| 4.3 | About: kürzeres Zitat in Wir-Form, Absatz zur familiären Arbeitsweise, Bild der Unterschrift mit Familie | fertig – DE und EN; EN wartet auf Freigabe | Zitat deutlich kürzer; Text nennt Familien |
+| 4.4 | Fehlende Bilder: Cliff mit Owusu beim Signing, Owusu gegen Messi, Fotos für Diop, Jibunor, Beciraj, Lopes, Aksoy | offen – Dateien fehlen lokal, Instagram nur mit Anmeldung | Jede Karte hat ein Foto |
+| 4.5 | Abnahme 4.2 und 4.3 | fertig – 1 Art-Director-Runde: 1 wichtiger Mangel (Umlautpunkte im Zitat berührten die Zeile darüber) behoben, dazu Abstand Vorname/Nachname auf den Karten und englischer Zitat-Umbruch; Build, Lint, Typen grün | Nichts Wichtiges offen |
+
 ## Abnahme allgemein
 
 Nach jeder Aufgabe:

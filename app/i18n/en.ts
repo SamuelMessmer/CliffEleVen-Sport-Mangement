@@ -121,10 +121,11 @@ export const en: Dict = {
     lead: "For five years I have been living my dream as an independent players' agent.",
     p1: "My job takes me all across Europe, to clubs, coaches and matches, always looking for the best opportunity for my players.",
     p2: "Whether it is the next career step, a contract negotiation or targeted development: I am there for my players when it matters and do everything I can so they reach their full potential.",
-    quote: "“My goal is simple: every one of my players should reach their athletic and personal goals.”",
+    p3: "I built CliffEleVen to feel like family, and that is exactly how we treat our boys: close and honest. We bring their families on board from day one. The way up works best together, and it should be a good time as well.",
+    quote: "“Our goal: every player reaches his\u00a0goals. On\u00a0the pitch and beyond.”",
     sign: "Cliff Asare · Founder of CliffEleVen",
     portraitAlt: "Cliff with one of his players in the city centre",
-    signingAlt: "Cliff Asare with a player at a contract signing",
+    signingAlt: "Cliff Asare with a player and his family at a contract signing",
   },
   contact: {
     eyebrow: "Contact",

@@ -120,10 +120,11 @@ export const de = {
     lead: "Seit fünf Jahren lebe ich meinen Traum als selbstständiger Spielerberater.",
     p1: "Mein Job führt mich quer durch Europa, zu Vereinen, Trainern und Spielen, immer auf der Suche nach der besten Chance für meine Spieler.",
     p2: "Ob der nächste Karriereschritt, eine Vertragsverhandlung oder die gezielte Weiterentwicklung: Ich bin für meine Spieler da, wenn es darauf ankommt, und setze alles daran, dass sie ihr volles Potenzial ausschöpfen.",
-    quote: "„Mein Ziel ist einfach: Jeder meiner Spieler soll seine sportlichen und persönlichen Ziele erreichen.“",
+    p3: "CliffEleVen habe ich bewusst familiär aufgebaut, und genau so gehen wir mit unseren Jungs um: nah dran und ehrlich. Auch die Familien holen wir von Anfang an mit an Bord. Der Weg nach oben gelingt am besten gemeinsam, und eine gute Zeit soll er auch sein.",
+    quote: "„Unser Ziel: Jeder Spieler erreicht seine Ziele. Sportlich und persönlich.“",
     sign: "Cliff Asare · Gründer von CliffEleVen",
     portraitAlt: "Cliff mit einem seiner Spieler in der Innenstadt",
-    signingAlt: "Cliff Asare mit einem Spieler bei der Vertragsunterschrift",
+    signingAlt: "Cliff Asare mit einem Spieler und dessen Familie bei der Vertragsunterschrift",
   },
   contact: {
     eyebrow: "Kontakt",

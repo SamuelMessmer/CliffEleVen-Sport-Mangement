@@ -1,6 +1,8 @@
 // Squad data. Names, positions, clubs and nationalities follow the agency's
 // Transfermarkt profile (checked 24.12.2026); shirt numbers come from the
 // agency's own match graphics and are only set where they are unambiguous.
+// Edison Möstl is not on Transfermarkt yet: name and club come from the agency
+// (signing on 13.12.2026), position and nationality are still open.
 // Never add a value that is not backed by a source.
 // The order is a layout decision: cards with and without a photo alternate.
 
@@ -10,10 +12,11 @@ export type Player = {
   slug: string;
   first: string;
   last: string;
-  position: PositionKey;
+  /** Optional: left out until a source confirms it. */
+  position?: PositionKey;
   /** null = career ended, shown via the dictionary. */
   club: string | null;
-  nation: { de: string; en: string };
+  nation?: { de: string; en: string };
   number?: number;
   /** cutout = transparent background; focus = object-position for photos. */
   image?: { src: string; width: number; height: number; cutout: boolean; focus?: string };
@@ -156,12 +159,11 @@ export const players: Player[] = [
     nation: { de: "Deutschland / Türkei", en: "Germany / Türkiye" },
   },
   {
-    slug: "kevin-njie",
-    first: "Kevin",
-    last: "Njie",
-    position: "CB",
-    club: null,
-    nation: { de: "Deutschland / Gambia", en: "Germany / Gambia" },
+    slug: "edison-moestl",
+    first: "Edison",
+    last: "Möstl",
+    club: "FC Bayern München",
+    image: { src: "/images/players/edison-moestl.webp", width: 720, height: 960, cutout: false },
   },
 ];
 
@@ -185,6 +187,6 @@ export const heroScenes: HeroScene[] = [
 
 /** Cliff at contract signings, for the About section. */
 export const signings = [
-  { src: "/images/about/signing-1.webp", width: 960, height: 1200 },
+  { src: "/images/about/signing-family.webp", width: 1044, height: 1305 },
   { src: "/images/about/signing-3.webp", width: 880, height: 1100 },
 ];

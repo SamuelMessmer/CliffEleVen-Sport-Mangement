@@ -78,12 +78,20 @@ Quelle: Transfermarkt-Profil der Agentur (`transfermarkt.de/cli11eleven-sport/be
 | 13 | Lorik Beciraj | FC Zürich U19 | Innenverteidiger | – |
 | 14 | Sidney Jose Lopes | SSV Jahn Regensburg U19 | Rechtes Mittelfeld | – |
 | 15 | Görkem Aksoy | SpVgg Bayreuth U19 | Mittelfeld | – |
-| 16 | Kevin Njie | Karriereende | Innenverteidiger | – |
+| 16 | Edison Möstl | FC Bayern München | offen | – |
 
 - Rückennummern stammen aus euren eigenen Grafiken und sind nur gesetzt, wo sie eindeutig sind. Die Karte zeigt deshalb groß das Positionskürzel, die Nummer nur im Detailblatt.
-- **Zu klären:** Kevin Njie steht bei Transfermarkt mit „Karriereende" – soll er im Kader bleiben? Edison Möstl (FC Bayern, auf Instagram) steht nicht bei Transfermarkt und fehlt deshalb. Eure Grafiken nennen „Khadim Diouf, Salford City", Transfermarkt „Khadim Diop, Charlotte 49ers" – übernommen ist Transfermarkt.
+- **Entschieden am 26.12.2026 (Cliff):** Kevin Njie ist raus, Edison Möstl (FC Bayern München, Unterschrift am 13.12.2026) ist drin. Möstl steht nicht bei Transfermarkt; Position und Nationalität fehlen noch und werden auf der Karte weggelassen, bis sie bestätigt sind.
+- **Zu klären:** Eure Grafiken nennen „Khadim Diouf, Salford City", Transfermarkt „Khadim Diop, Charlotte 49ers" – übernommen ist Transfermarkt.
 - „Sabitzer" ist kein Spieler, sondern der Name eures Matchday-Templates.
 - Spieler ohne Foto bekommen eine typografische Karte (Positionskürzel und Name), die bewusst gestaltet ist und nicht nach Platzhalter aussieht.
+
+## Feedback von Cliff (26.12.2026)
+
+- **Hero:** bleibt unverändert (Lucoqui, Mutove, Mendes). Prince Owusu kommt als Aushängeschild in Section 1 „Was dich erwartet", anstelle des Schwarz-Weiß-Bilds von Mutove.
+- **About:** Zitat kürzer und in Wir-Form („Unser Ziel: …"); neuer Absatz zur familiären Arbeitsweise, Familien mit an Bord; Bild von der Unterschrift mit Familie.
+- **Kader:** Njie raus, Möstl rein. Freisteller oder Foto mit Hintergrund: beides ist in Ordnung.
+- **Offen:** Foto von Cliff beim Signing mit Prince Owusu, ein Owusu-Motiv aus dem Spiel gegen Messi und Fotos für Diop, Jibunor, Beciraj, Lopes und Aksoy liegen nicht im Photoshop-Ordner; Instagram zeigt ohne Anmeldung nur die letzten 12 Beiträge.
 
 ## Bildmaterial
 

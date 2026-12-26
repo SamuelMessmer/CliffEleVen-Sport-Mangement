@@ -19,10 +19,10 @@ const pad = (n: number) => String(n).padStart(2, "0");
 const kind = (p: Player) => (!p.image ? "card--type" : p.image.cutout ? "card--cutout" : "card--photo");
 
 function CardFace({ player, index, positions, eager }: { player: Player; index: number; positions: Dict["positions"]; eager?: boolean }) {
-  const pos = positions[player.position];
+  const pos = player.position ? positions[player.position] : null;
   return (
     <>
-      <span className="card__glyph" aria-hidden="true">{pos.short}</span>
+      {pos ? <span className="card__glyph" aria-hidden="true">{pos.short}</span> : null}
       {player.image ? (
         <Image
           className={`card__img${player.image.cutout ? "" : " card__img--photo"}`}
@@ -124,7 +124,7 @@ export default function Squad({ lang, t, positions, players }: Props) {
               </button>
               <p className="deck__meta label">
                 {club(p)}
-                <span>{positions[p.position].long}</span>
+                {p.position ? <span>{positions[p.position].long}</span> : null}
               </p>
             </li>
           ))}
@@ -166,20 +166,24 @@ export default function Squad({ lang, t, positions, players }: Props) {
                   <dt className="label">{t.club}</dt>
                   <dd>{club(player)}</dd>
                 </div>
-                <div>
-                  <dt className="label">{t.position}</dt>
-                  <dd>{positions[player.position].long}</dd>
-                </div>
+                {player.position && (
+                  <div>
+                    <dt className="label">{t.position}</dt>
+                    <dd>{positions[player.position].long}</dd>
+                  </div>
+                )}
                 {player.number !== undefined && (
                   <div>
                     <dt className="label">{t.number}</dt>
                     <dd>{player.number}</dd>
                   </div>
                 )}
-                <div>
-                  <dt className="label">{t.nation}</dt>
-                  <dd>{player.nation[lang]}</dd>
-                </div>
+                {player.nation && (
+                  <div>
+                    <dt className="label">{t.nation}</dt>
+                    <dd>{player.nation[lang]}</dd>
+                  </div>
+                )}
               </dl>
               <div className="sheet__nav">
                 <button type="button" className="pill" onClick={() => step(-1)} aria-label={t.prev}>
