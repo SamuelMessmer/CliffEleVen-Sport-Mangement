@@ -6,5 +6,5 @@ export const provider = {
   email: "info@cliffeleven.com",
   website: "https://cliffeleven.com",
   /** VAT ID (USt-IdNr.). The section only appears once this is filled in. */
-  vatId: "",
+  vatId: "DE328889379",
 };
