@@ -12,6 +12,8 @@ Next.js, exportiert als fertige Dateien. Im Betrieb läuft kein Next.js-Server: 
 | `npm run build` | baut die Seite nach `out/` |
 | `npm run preview` | zeigt den Build wie bei Cloudflare, mit Formular (vorher `.dev.vars.example` nach `.dev.vars` kopieren) |
 
+Der echte Turnstile-Sitekey gilt nur auf der Live-Domain. Um das Formular in der Vorschau zu testen, vorher mit dem Test-Key bauen: `NEXT_PUBLIC_TURNSTILE_SITE_KEY=1x00000000000000000000BB npm run build`.
+
 Bilder als `.webp` nach `public/images/` legen; die kleineren Größen entstehen beim Build.
 
 ## Online stellen
