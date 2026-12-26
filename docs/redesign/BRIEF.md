@@ -117,8 +117,8 @@ Offene Textstellen, die das Redesign berührt:
 ## Bekannte Baustellen außerhalb des Designs
 
 Nicht Teil des Redesigns, aber vor einem Launch relevant:
-- Impressum und Datenschutz bestehen aus Platzhaltern (`[Adresse …]`, `[Telefonnummer]`, `[Datum einfügen]`).
-- Mail-Absender ist die Resend-Testadresse `onboarding@resend.dev`; die Bestätigungsmail an Besucher wird damit vermutlich nicht zugestellt (nicht getestet).
+- Impressum und Datenschutz sind ausgefüllt (`app/i18n/provider.ts`); offen: Rechtsform, USt-IdNr. und rechtliche Prüfung.
+- Mail-Absender und Empfänger ist `info@cliffeleven.com`, die Domain ist bei Resend bestätigt.
 - Admin-Mails gehen an eine fest eingetragene Privatadresse statt an Cliff.
 - Formular: Spam-Schutz über Turnstile und Limit pro Besucher, seit dem Umbau auf Cloudflare.
 - Kein `metadataBase`, keine Sitemap, kein `robots.txt`; die Live-Domain steht nirgends im Code.

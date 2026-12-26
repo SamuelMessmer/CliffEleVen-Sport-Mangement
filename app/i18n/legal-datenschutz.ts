@@ -1,13 +1,14 @@
 import type { LegalDoc } from "../components/LegalPage";
 import type { Locale } from "./index";
+import { provider } from "./provider";
 
 /**
  * Privacy policy as data for <LegalPage />.
  *
  * The German text is the original wording, only split into sections, lists
- * and rows. Placeholders in square brackets are still open and must be
- * filled in by the client before launch. The English text is a translation
- * of the same structure; section ids are identical in both languages.
+ * and rows, plus the service providers in use. The operator details live in
+ * provider.ts. The English text is a translation of the same structure;
+ * section ids are identical in both languages.
  *
  * \u00ad is a soft hyphen: it tells the browser where a long word may break.
  */
@@ -35,10 +36,10 @@ const de: LegalEntry = {
           "Verantwortlich gemäß Art. 4 Abs. 7 DSGVO",
           {
             rows: [
-              ["Name", "[Name des Sport-Managers oder der Firma]"],
-              ["Anschrift", "[Adresse des Geschäftsstandorts]"],
-              ["Telefon", "[Telefonnummer]"],
-              ["E-Mail", "[E-Mail-Adresse]"],
+              ["Name", provider.name],
+              ["Anschrift", provider.address],
+              ["Telefon", provider.phone],
+              ["E-Mail", provider.email],
             ],
           },
         ],
@@ -70,7 +71,7 @@ const de: LegalEntry = {
           },
           "Die Rechtsgrundlage für die Datenverarbeitung ist Art. 6 Abs. 1 lit. f DSGVO. Unser berechtigtes Interesse folgt aus den oben aufgelisteten Zwecken.",
           "b. Bei Nutzung unseres Kontaktformulars",
-          "Wenn Sie uns per Kontaktformular Anfragen zukommen lassen, werden Ihre Angaben aus dem Formular inklusive der von Ihnen dort angegebenen Kontaktdaten zwecks Bearbeitung der Anfrage und für den Fall von Anschlussfragen bei uns gespeichert. Diese Daten geben wir nicht ohne Ihre Einwilligung weiter.",
+          "Wenn Sie uns per Kontaktformular Anfragen zukommen lassen, werden Ihre Angaben aus dem Formular inklusive der von Ihnen dort angegebenen Kontaktdaten zwecks Bearbeitung der Anfrage und für den Fall von Anschlussfragen bei uns gespeichert. Außer an die unten genannten Dienstleister geben wir diese Daten nicht ohne Ihre Einwilligung weiter.",
           "Die Verarbeitung der in das Kontaktformular eingegebenen Daten erfolgt somit ausschließlich auf Grundlage Ihrer Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Sie können diese Einwilligung jederzeit widerrufen.",
         ],
       },
@@ -90,13 +91,24 @@ const de: LegalEntry = {
         ],
       },
       {
-        id: "cookies",
-        title: "Cookies",
+        id: "dienstleister",
+        title: "Eingesetzte Dienstleister",
         blocks: [
-          "Unsere Website verwendet Cookies. Cookies sind kleine Textdateien, die auf Ihrem Gerät gespeichert werden und die Ihr Browser speichert. Sie dienen dazu, unser Angebot nutzerfreundlicher, effektiver und sicherer zu machen.",
-          "Die meisten der von uns verwendeten Cookies sind sogenannte „Session-Cookies“, die nach Ende Ihres Besuchs automatisch gelöscht werden. Andere Cookies bleiben auf Ihrem Endgerät gespeichert, bis Sie diese löschen. Diese Cookies ermöglichen es uns, Ihren Browser beim nächsten Besuch wiederzuerkennen.",
-          "Sie können Ihren Browser so einstellen, dass Sie über das Setzen von Cookies informiert werden und Cookies nur im Einzelfall erlauben, die Annahme von Cookies für bestimmte Fälle oder generell ausschließen sowie das automatische Löschen der Cookies beim Schließen des Browsers aktivieren.",
-          "Die Rechtsgrundlage für die Verwendung technisch notwendiger Cookies ist Art. 6 Abs. 1 lit. f DSGVO.",
+          "Für Betrieb und Kontaktformular setzen wir Dienstleister ein, die Daten in unserem Auftrag verarbeiten (Art. 28 DSGVO). Dabei können Daten in die USA übermittelt werden. Beide Anbieter berufen sich auf das EU-U.S. Data Privacy Framework und die Standardvertragsklauseln der EU-Kommission.",
+          "a. Cloudflare",
+          "Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, USA, liefert diese Website aus, nimmt die Daten des Kontaktformulars entgegen und leitet E-Mails an unsere Adresse weiter. Dabei werden die oben genannten Zugriffsdaten und der Inhalt Ihrer Nachricht verarbeitet. Rechtsgrundlage für die Auslieferung ist Art. 6 Abs. 1 lit. f DSGVO. Weitere Informationen: https://www.cloudflare.com/privacypolicy/.",
+          "b. Cloudflare Turnstile",
+          "Zum Schutz vor Spam prüft Cloudflare Turnstile, ob das Kontaktformular von einem Menschen ausgefüllt wird. Turnstile wird erst geladen, wenn Sie das Formular benutzen. Verarbeitet werden unter anderem Ihre IP-Adresse sowie technische Merkmale Ihres Browsers und der Verbindung. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; unser berechtigtes Interesse ist der Schutz vor Missbrauch. Zur Verbesserung der Bot-Erkennung verarbeitet Cloudflare diese Daten auch in eigener Verantwortung. Weitere Informationen: https://www.cloudflare.com/turnstile-privacy-policy/.",
+          "c. Resend",
+          "Plus Five Five, Inc. (Resend), 2261 Market Street #5039, San Francisco, CA 94114, USA, versendet Ihre Anfrage per E-Mail an uns und die Bestätigung an Sie. Dabei werden Ihre Angaben aus dem Formular verarbeitet. Weitere Informationen: https://resend.com/legal/privacy-policy.",
+        ],
+      },
+      {
+        id: "cookies",
+        title: "Cookies und lokaler Speicher",
+        blocks: [
+          "Wir selbst setzen auf dieser Website keine Cookies und verwenden keine Analyse- oder Werbedienste.",
+          "Wenn Sie zwischen hellem und dunklem Design wechseln, speichert Ihr Browser diese Auswahl im lokalen Speicher (Local Storage) Ihres Geräts. Sie wird nicht an uns übertragen und bleibt gespeichert, bis Sie die Websitedaten in Ihrem Browser löschen. Rechtsgrundlage ist § 25 Abs. 2 Nr. 2 TDDDG.",
         ],
       },
       {
@@ -121,7 +133,7 @@ const de: LegalEntry = {
         id: "aktualitaet",
         title: "Aktualität und Änderung dieser Datenschutzerklärung",
         blocks: [
-          "Diese Datenschutzerklärung ist aktuell gültig und hat den Stand [Datum einfügen].",
+          "Diese Datenschutzerklärung ist aktuell gültig und hat den Stand 26. Dezember 2026.",
           "Durch die Weiterentwicklung unserer Website oder aufgrund geänderter gesetzlicher beziehungsweise behördlicher Vorgaben kann es notwendig werden, diese Datenschutzerklärung zu ändern.",
         ],
       },
@@ -153,10 +165,10 @@ const en: LegalEntry = {
           "Controller within the meaning of Art. 4(7) GDPR",
           {
             rows: [
-              ["Name", "[Name of the sports manager or company]"],
-              ["Address", "[Address of the place of business]"],
-              ["Phone", "[Phone number]"],
-              ["Email", "[Email address]"],
+              ["Name", provider.name],
+              ["Address", provider.address],
+              ["Phone", provider.phone],
+              ["Email", provider.email],
             ],
           },
         ],
@@ -187,7 +199,7 @@ const en: LegalEntry = {
           },
           "The legal basis for the data processing is Art. 6(1)(f) GDPR. Our legitimate interest follows from the purposes listed above.",
           "b. When you use our contact form",
-          "If you send us enquiries via the contact form, the details you provide in the form, including the contact details you enter there, are stored by us for the purpose of processing the enquiry and in case of follow-up questions. We do not pass on these data without your consent.",
+          "If you send us enquiries via the contact form, the details you provide in the form, including the contact details you enter there, are stored by us for the purpose of processing the enquiry and in case of follow-up questions. Apart from the service providers named below, we do not pass on these data without your consent.",
           "The data entered in the contact form are therefore processed exclusively on the basis of your consent (Art. 6(1)(a) GDPR). You can withdraw this consent at any time.",
         ],
       },
@@ -207,13 +219,24 @@ const en: LegalEntry = {
         ],
       },
       {
-        id: "cookies",
-        title: "Cookies",
+        id: "dienstleister",
+        title: "Service providers",
         blocks: [
-          "Our website uses cookies. Cookies are small text files that are stored on your device and saved by your browser. They serve to make our offering more user-friendly, more effective and more secure.",
-          "Most of the cookies we use are so-called “session cookies”, which are automatically deleted at the end of your visit. Other cookies remain stored on your device until you delete them. These cookies enable us to recognise your browser on your next visit.",
-          "You can set your browser so that you are informed when cookies are set and allow cookies only in individual cases, exclude the acceptance of cookies in certain cases or in general, and activate the automatic deletion of cookies when the browser is closed.",
-          "The legal basis for the use of technically necessary cookies is Art. 6(1)(f) GDPR.",
+          "To run the website and the contact form we use service providers who process data on our behalf (Art. 28 GDPR). In the process, data may be transferred to the USA. Both providers rely on the EU-U.S. Data Privacy Framework and the standard contractual clauses of the European Commission.",
+          "a. Cloudflare",
+          "Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, USA, delivers this website, receives the data from the contact form and forwards emails to our address. The access data listed above and the content of your message are processed in the process. The legal basis for delivering the website is Art. 6(1)(f) GDPR. Further information: https://www.cloudflare.com/privacypolicy/.",
+          "b. Cloudflare Turnstile",
+          "To protect against spam, Cloudflare Turnstile checks whether the contact form is being filled in by a human. Turnstile is only loaded once you use the form. The data processed include your IP address and technical characteristics of your browser and connection. The legal basis is Art. 6(1)(f) GDPR; our legitimate interest is protection against misuse. Cloudflare also processes these data as a controller in its own right to improve its bot detection. Further information: https://www.cloudflare.com/turnstile-privacy-policy/.",
+          "c. Resend",
+          "Plus Five Five, Inc. (Resend), 2261 Market Street #5039, San Francisco, CA 94114, USA, sends your enquiry to us and the confirmation to you by email. The details you enter in the form are processed for this purpose. Further information: https://resend.com/legal/privacy-policy.",
+        ],
+      },
+      {
+        id: "cookies",
+        title: "Cookies and local storage",
+        blocks: [
+          "We ourselves do not set any cookies on this website and do not use any analytics or advertising services.",
+          "If you switch between the light and dark design, your browser saves this choice in the local storage of your device. It is not transmitted to us and remains stored until you delete the website data in your browser. The legal basis is § 25 Abs. 2 Nr. 2 TDDDG.",
         ],
       },
       {
@@ -238,7 +261,7 @@ const en: LegalEntry = {
         id: "aktualitaet",
         title: "Validity of and changes to this privacy policy",
         blocks: [
-          "This privacy policy is currently valid and is dated [insert date].",
+          "This privacy policy is currently valid and is dated 26 December 2026.",
           "As our website develops further or as a result of changed legal or regulatory requirements, it may become necessary to amend this privacy policy.",
         ],
       },

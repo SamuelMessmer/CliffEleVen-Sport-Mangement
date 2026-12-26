@@ -1,29 +1,16 @@
 import type { LegalDoc } from "../components/LegalPage";
 import type { Locale } from "./index";
+import { provider } from "./provider";
 
 /**
  * Imprint (Impressum) as data, one document per language.
  *
  * The German wording is the legally relevant one and is kept as it was; the
  * English document is a translation with the same structure. Paragraph
- * references (§ 5 TMG …) stay German in both.
+ * references (§ 5 DDG …) stay German in both.
  *
- * The values below are still placeholders. They are the same in both
- * languages, so they only have to be filled in once.
+ * The operator details live in provider.ts.
  */
-const provider = {
-  name: "Cliff Asare",
-  address: "[Adresse des Geschäftsstandorts], [Postleitzahl, Stadt]",
-  phone: "[Telefonnummer]",
-  email: "[E-Mail-Adresse]",
-  website: "[Website-URL]",
-  vatId: "[Falls zutreffend, ID hier einfügen]",
-  responsibleName: "[Name des Verantwortlichen]",
-  responsibleAddress: "[Adresse des Verantwortlichen]",
-};
-
-const odrUrl = "https://ec.europa.eu/consumers/odr/";
-
 type Imprint = { metaTitle: string; doc: LegalDoc };
 
 const de: Imprint = {
@@ -35,7 +22,7 @@ const de: Imprint = {
     sections: [
       {
         id: "anbieter",
-        title: "Angaben gemäß § 5 TMG",
+        title: "Angaben gemäß § 5 DDG",
         blocks: [
           {
             rows: [
@@ -59,36 +46,32 @@ const de: Imprint = {
           },
         ],
       },
-      {
-        id: "umsatzsteuer",
-        title: "Umsatzsteuer-ID",
-        blocks: [`Umsatzsteuer-Identifikationsnummer gemäß § 27a Umsatzsteuergesetz: ${provider.vatId}`],
-      },
+      ...(provider.vatId
+        ? [
+            {
+              id: "umsatzsteuer",
+              title: "Umsatzsteuer-ID",
+              blocks: [`Umsatzsteuer-Identifikationsnummer gemäß § 27a Umsatzsteuergesetz: ${provider.vatId}`],
+            },
+          ]
+        : []),
       {
         id: "verantwortlich",
-        title: "Verantwortlich für den Inhalt nach § 55 Abs. 2 RStV",
+        title: "Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV",
         blocks: [
           {
             rows: [
-              ["Name", provider.responsibleName],
-              ["Anschrift", provider.responsibleAddress],
+              ["Name", provider.name],
+              ["Anschrift", provider.address],
             ],
           },
-        ],
-      },
-      {
-        id: "streitschlichtung",
-        title: "Hinweis auf EU-Streitschlichtung",
-        blocks: [
-          `Die Europäische Kommission stellt eine Plattform zur Online-Streitbeilegung (OS) bereit: ${odrUrl}.`,
-          "Unsere E-Mail-Adresse finden Sie oben im Impressum.",
         ],
       },
       {
         id: "haftung-inhalte",
         title: "Haftung für Inhalte",
         blocks: [
-          "Als Diensteanbieter sind wir gemäß § 7 Abs.1 TMG für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich. Nach §§ 8 bis 10 TMG sind wir als Diensteanbieter jedoch nicht verpflichtet, übermittelte oder gespeicherte fremde Informationen zu überwachen oder nach Umständen zu forschen, die auf eine rechtswidrige Tätigkeit hinweisen.",
+          "Als Diensteanbieter sind wir für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich. Nach § 7 DDG in Verbindung mit Art. 4 bis 8 der Verordnung (EU) 2022/2065 (DSA) sind wir als Diensteanbieter jedoch nicht verpflichtet, übermittelte oder gespeicherte fremde Informationen zu überwachen oder nach Umständen zu forschen, die auf eine rechtswidrige Tätigkeit hinweisen.",
           "Verpflichtungen zur Entfernung oder Sperrung der Nutzung von Informationen nach den allgemeinen Gesetzen bleiben hiervon unberührt. Eine diesbezügliche Haftung ist jedoch erst ab dem Zeitpunkt der Kenntnis einer konkreten Rechtsverletzung möglich. Bei Bekanntwerden von entsprechenden Rechtsverletzungen werden wir diese Inhalte umgehend entfernen.",
         ],
       },
@@ -122,7 +105,7 @@ const en: Imprint = {
     sections: [
       {
         id: "anbieter",
-        title: "Information pursuant to § 5 TMG",
+        title: "Information pursuant to § 5 DDG",
         blocks: [
           {
             rows: [
@@ -146,36 +129,32 @@ const en: Imprint = {
           },
         ],
       },
-      {
-        id: "umsatzsteuer",
-        title: "VAT ID",
-        blocks: [`VAT identification number pursuant to § 27a Umsatzsteuergesetz (German VAT Act): ${provider.vatId}`],
-      },
+      ...(provider.vatId
+        ? [
+            {
+              id: "umsatzsteuer",
+              title: "VAT ID",
+              blocks: [`VAT identification number pursuant to § 27a Umsatzsteuergesetz (German VAT Act): ${provider.vatId}`],
+            },
+          ]
+        : []),
       {
         id: "verantwortlich",
-        title: "Responsible for the content pursuant to § 55 Abs. 2 RStV",
+        title: "Responsible for the content pursuant to § 18 Abs. 2 MStV",
         blocks: [
           {
             rows: [
-              ["Name", provider.responsibleName],
-              ["Address", provider.responsibleAddress],
+              ["Name", provider.name],
+              ["Address", provider.address],
             ],
           },
-        ],
-      },
-      {
-        id: "streitschlichtung",
-        title: "Note on EU dispute resolution",
-        blocks: [
-          `The European Commission provides a platform for online dispute resolution (ODR): ${odrUrl}.`,
-          "You will find our email address above in this legal notice.",
         ],
       },
       {
         id: "haftung-inhalte",
         title: "Liability for content",
         blocks: [
-          "As a service provider, we are responsible for our own content on these pages under the general laws pursuant to § 7 Abs. 1 TMG. Pursuant to §§ 8 to 10 TMG, however, we are not obliged as a service provider to monitor transmitted or stored third-party information or to investigate circumstances that indicate unlawful activity.",
+          "As a service provider, we are responsible for our own content on these pages under the general laws. Pursuant to § 7 DDG in conjunction with Art. 4 to 8 of Regulation (EU) 2022/2065 (DSA), however, we are not obliged as a service provider to monitor transmitted or stored third-party information or to investigate circumstances that indicate unlawful activity.",
           "Obligations to remove or block the use of information under the general laws remain unaffected by this. Liability in this respect is, however, only possible from the point in time at which a specific infringement becomes known. If we become aware of such infringements, we will remove the content concerned without delay.",
         ],
       },
