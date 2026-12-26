@@ -134,7 +134,7 @@ export function About({ t, signings }: { t: Dict["about"]; signings: { src: stri
             <p className="label about__sign" data-reveal="">{t.sign}</p>
           </div>
           <div className="about__media">
-            {signings.slice(0, 3).map((img, i) => (
+            {signings.slice(0, 2).map((img, i) => (
               <div className={`about__frame about__frame--${i + 1}`} data-reveal="slash" key={img.src}>
                 <Image src={img.src} alt={t.signingAlts[i] ?? ""} width={img.width} height={img.height} sizes="(max-width: 1023px) 60vw, 28vw" />
               </div>

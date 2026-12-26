@@ -90,6 +90,7 @@ Quelle: Transfermarkt-Profil der Agentur (`transfermarkt.de/cli11eleven-sport/be
 
 - **Hero:** bleibt unverändert (Lucoqui, Mutove, Mendes). Prince Owusu kommt als Aushängeschild in Section 1 „Was dich erwartet", anstelle des Schwarz-Weiß-Bilds von Mutove.
 - **About:** Zitat kürzer und in Wir-Form („Unser Ziel: …"); neuer Absatz zur familiären Arbeitsweise, Familien mit an Bord; Bild von der Unterschrift mit Familie.
+- **About, dritte Runde:** Der Text stammt jetzt wörtlich vom Kunden (Familienunternehmen, Unterstützung auf und neben dem Platz, da sein, wenn es nicht läuft). Zitat: „Dein Traum ist unser Ziel." Collage: Unterschrift mit Familie und Cliff mit Prince Owusu; das Bild mit Jason Osei-Tutu ist raus.
 - **Kader:** Njie raus, Möstl rein. Jede Karte zeigt ein Foto mit Hintergrund, keine Freisteller. Quelle ist `Photoshop/bearbeitete Bilder/IMAGE/`, nur wenn dort nichts liegt Instagram `cli11eleven`.
 - **Footer:** große Zeile „#Dreamcatcher" statt „Catch your dreams" (Cliffs Hashtag auf Instagram), zweifarbig.
 - **Zahlen und Reichweite (zweite Runde, 26.12.2026):** mehr als 10 Jahre Erfahrung statt 5; die Agentur arbeitet nicht nur in Europa (Owusu spielt in der MLS), deshalb „Europa & MLS" bzw. „Europa und Nordamerika" statt „ganz Europa"; statt „12+ Top-Athleten" die echte Kadergröße, die aus `players.ts` kommt (Platzhalter `{count}` in den Wörterbüchern).
